@@ -3,13 +3,13 @@
 import {createContext,useContext,useEffect,useRef,useState} from 'react'
 import {RefreshCw} from 'lucide-react'
 import activity from '@/content/github.json'
-import repos from '@/content/repositories.json'
+import { publicProjects } from '@/content/order'
 import {loadActivity,loadRepos,verifyRepos,verifyActivity,refreshMs,type Repository,type Activity} from '@/lib/github'
 
-const links=new Map(repos.map(r=>[r.name.toLowerCase(),r.project]))
+const links=new Map(publicProjects.map(slug=>[slug,slug]))
 const feeds={
   calendar:{key:'calendar',initial:activity,validate:verifyActivity,get:loadActivity},
-  repos:{key:'repos',initial:repos,validate:(data:Repository[])=>verifyRepos(data,links),get:(signal:AbortSignal)=>loadRepos(signal,links)}
+  repos:{key:'repos',initial:[] as Repository[],validate:(data:Repository[])=>verifyRepos(data,links),get:(signal:AbortSignal)=>loadRepos(signal,links)}
 }
 
 type Feed<T>={key:string,initial:T,validate:(x:T)=>T,get:(signal:AbortSignal)=>Promise<T>}
@@ -22,6 +22,7 @@ function useFeed<T>(feed:Feed<T>){
   const [checkedAt,setCheckedAt]=useState<string>()
   const retry=useRef<()=>void>(()=>{})
   useEffect(()=>{
+    const isRepo=feed.key==='repos'
     const key='mt-public-v1-'+feed.key
     let checked=0
     let active=true
@@ -45,13 +46,13 @@ function useFeed<T>(feed:Feed<T>){
         setCheckedAt(new Date(checked).toLocaleString())
         setData(next)
         setStatus('ready')
-        try{localStorage.setItem(key,JSON.stringify({checked,data:next}))}catch{}
+        if(!isRepo)try{localStorage.setItem(key,JSON.stringify({checked,data:next}))}catch{}
         schedule(refreshMs)
       }catch{
-        if(active){setStatus('saved');schedule(5*60_000)}
+        if(active){if(isRepo)setData(feed.initial);setStatus('saved');schedule(5*60_000)}
       }finally{clearTimeout(deadline);request=undefined}
     }
-    try{
+    if(!isRepo)try{
       const cached=JSON.parse(localStorage.getItem(key)||'null')
       if(cached&&Number.isSafeInteger(cached.checked)&&cached.checked<=Date.now()){
         const valid=feed.validate(cached.data)

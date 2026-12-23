@@ -55,7 +55,7 @@ export default function Collection({items,children}:{items:CaseStudy[],children:
     <div className="intro-stage">
       <div className="hero-main">
         {children}
-        <Bio onExplore={()=>explore(null)}/>
+        <Bio/>
       </div>
       <ProjectDeck items={items}/>
     </div>

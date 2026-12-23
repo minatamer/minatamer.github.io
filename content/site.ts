@@ -6,8 +6,7 @@ export const profile = {
   origin: 'https://minatamer.com',
 }
 export const facts = [
-  {amount:100, label:'Job Success', suffix:'%', unit:''},
-  {amount:1181, label:'Hours worked', suffix:'', unit:''},
-  {amount:5, label:'Total jobs', suffix:'', unit:''},
-  {amount:5, label:'Total earnings', suffix:' figures', unit:'USD'},
+  {amount:100, label:'Job Success', suffix:'%', icon:'cup'},
+  {amount:1181, label:'Hours worked', suffix:'', icon:'time'},
+  {amount:5, label:'Total jobs', suffix:'', icon:'case'},
 ] as const

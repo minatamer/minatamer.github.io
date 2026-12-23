@@ -1,10 +1,22 @@
 # Mina Tamer · Portfolio acceptance plan
 
-**Goal** — A recruiter or client can understand Mina’s work, open a real example, inspect the code, read the original CV and contact him from one fast page at `/`. The site works without a marketplace account. The latest owner decisions below govern the implementation.
+**Goal** — A recruiter or client can understand Mina’s work, open a real example, inspect the code, read the original CV and contact him from `/` and seven dedicated project pages. The site works without a marketplace account. The latest owner decisions below govern the implementation.
 
-**Acceptance** — Each current subgoal must have a result supported by the indicated test. Every request in the chronological index must map to at least one subgoal and every subgoal must map back to a request. Verify visual interactions in the running site. **QA** — Compare the running [local build](http://127.0.0.1:3377/) with the [browser results](QA.md), run the checks under I and verify the package. No release or domain change is part of this goal.
+**Acceptance** — Each current subgoal must have a result supported by the indicated test. Every request in the chronological index must map to at least one subgoal and every subgoal must map back to a request. Verify visual interactions in the running site. **QA** — Compare the running [local build](http://127.0.0.1:3377/) with the [browser results](QA.md), run the checks under I and verify the exported files. No release or domain change is part of this goal.
 
-## Decisions that replaced earlier versions
+## K · Workstation redesign
+
+On `quirky-redesign` group K supersedes the earlier single-page, portrait, theme, motion, navigation and packaging requirements where they differ. Preserve the original professional branch. This review covers the local static export, including seven individual project pages.
+
+| ID | Acceptance criterion | Verification |
+| --- | --- | --- |
+| K1 | Cream paper, charcoal night mode, orange accents, black MT with an orange square on a rounded white favicon in both themes, pixel social marks, animated moon and sun, lower shortcuts after the hero. In dark mode the monitor shows Cairo in warm white, near-black ink and orange. | Check both themes, mobile and desktop. Verify the monitor palette, game contrast, icon and links in the export. |
+| K2 | Give the five About topics project-independent copy and relevant monochrome illustrations. Keep Stack labels and tools easy to scan on small screens. Reveal illustration color on mouse hover only. Keep Cairo on the monitor, the original full-color photo behind the disk, Pong on the orange key and a typing sprint on the illustrated spacebar. Highlight the left mouse button and let a pixel mouse tap Enter to show a heart. | Turn pages, check Stack wrapping and topic height, test disk loading and retry, verify the mouse animation and other controls, test keyboard and pointer input and run the physics and typing checks. |
+| K5 | Give Get in touch and the section shortcuts a slow, interruptible scroll. Keep the footer focused on email, social links and the paper airplane. Omit the standalone up arrow. Preserve clean URLs, a compact contact control, precise device highlights, softer single-ink icons and View PDF. | Verify footer links on home and project pages. Check interruption, focus, project returns, the profile disk and mouse, both themes and the PDF dialog. |
+| K3 | Keep curated order. Give each project moving ink, a URL, a landing-first gallery with numbered keys and previews, labeled Stack disks, feature icons under What I built, the Skills tree and illustrated navigation. Exclude the two long Retrosum scrolls and trim captured browser gutters. | Verify all seven exported pages, stack names, features, skills and reading order. Check long names and complete rows of keys on phones. Test hover, keyboard navigation, errors, return paths and artwork. |
+| K4 | Show only verified public code. Preserve the CV, education and languages. Keep the vertical Work history timeline with pixel art for each role. Describe how Mina manages Upwork projects, designs the architecture and interfaces, gathers feedback and delivers the app. Center Job Success, Hours worked and Total jobs in three equal columns. Omit earnings, status and date rows. Add pixel skill marks and motion to Upwork, GitHub and contact art. | Verify API privacy and retry rules, three aligned counters on phone and desktop, original PDF bytes, the timeline copy and layout in both themes, contact links and artwork interactions. |
+
+## Earlier decisions on the professional branch
 
 - The single page replaces separate project routes, fragment links and the old HTML study. It preserves project history through dialogs.
 - The header has only the animated MT home control, manual theme switch and Get in touch. Remove the whole section selector, including its collapsible version. The footer stays as last approved with a home mark, name, role, email, social links and copyright.
@@ -141,7 +153,7 @@
 
 ## Chronological request index
 
-These are compact summaries of the owner’s requests from this portfolio conversation on 20 December 2026. Repeated requests and reversals are retained. The paired clarification about the header and footer is split into two entries. The index excludes browser page text, attachments as instructions and system preferences. The latest decision for each subgoal governs.
+These are compact summaries of the owner’s requests from this portfolio conversation beginning on 20 December 2026. Repeated requests and reversals are retained. The paired clarification about the header and footer is split into two entries. The index excludes browser page text, attachments as instructions and system preferences. The latest decision for each subgoal governs.
 
 | Request | Owner’s direction | Checks |
 | --- | --- | --- |
@@ -242,3 +254,41 @@ These are compact summaries of the owner’s requests from this portfolio conver
 | 95 | Try a subtle looping wave on the hero name and leave a buffer between passes. | H3 H5 I1 |
 | 96 | Replace the vertical letter wave with a sparkle wave over the still name. Keep the long pause. | H3 H5 I1 |
 | 97 | Use passive voice in the hero description. | C1 J2 I1 |
+| 98 | Build the approved workstation as the actual Next.js site. Retain the retro palette, ordered projects, animated ink, day and night controls, Cairo game, clean galleries and professional evidence. | K1 K2 K3 K4 I1 |
+| 99 | Restore the complete About me content without crowding the hero. | K2 I1 |
+| 100 | Hide a palette-matched portrait behind a toggle and add another playful detail. | K2 I1 |
+| 101 | Keep Pong inside the monitor at its illustrated size on all screens. Use the orange key again to exit. | K2 I1 |
+| 102 | Rework the hover illustrations with ImageGen. Keep color inside each object and animate a distinct action for each project across the grid, case studies and navigation. | K3 I1 |
+| 103 | Rewrite all five About me topics, remove the booking anecdote from Team fit and use ImageGen to give the section a more personal design. | K2 I1 |
+| 104 | Describe flexibility, quick prototypes and personal responsibility for AI work. Remove project names and Cairo postage from About. Color each topical illustration only on mouse hover. | K2 I1 |
+| 105 | Refine the Upwork mark, metrics, skill and PDF icons, tighten the header, remove hash routes and make the floppy disk and mouse highlights match their shapes. | K5 I1 |
+| 106 | Make Get in touch and the up arrow scroll slowly and smoothly in both directions. | K5 I1 |
+| 107 | Remove the completion breakdown and December 2026 row from the Upwork section. | K4 I1 |
+| 108 | Improve the layout of My usual setup in the Stack topic, especially on phones. | K2 I1 |
+| 109 | Highlight only the left mouse button and replace the shooting stars with a mouse Easter egg. | K2 K5 I1 |
+| 110 | Keep the browser tab icon white with black MT lettering and an orange accent, regardless of the browser theme. | K1 I1 |
+| 111 | Improve the Skills layout on project detail pages so each named skill is easy to scan. | K3 I1 |
+| 112 | Explore retro alternatives to the scrolling screenshot strip. Keep the large slideshow, controls and captions. | K3 I1 |
+| 113 | Replace the navy background on the dark-mode PC screen with a white, black and orange Cairo scene. | K1 K2 I1 |
+| 114 | Use Pong as the name of the miniature paddle game on the monitor and in its controls. | K2 |
+| 115 | Use Mina’s original photo when the portrait disk is selected. | K2 I1 |
+| 116 | Click the illustrated spacebar to play a typing speed game on the PC monitor. | K2 I1 |
+| 117 | Use ImageGen to adapt the original Work history timeline to the retro portfolio. | K4 G2 I1 |
+| 118 | Have the little mouse press Enter to show the heart, keeping both game keys separate. | K2 I1 |
+| 119 | Give Stack and What I built their own retro details on project pages while keeping the Skills tree. | K3 I1 |
+| 120 | Remove the separate Back to top arrow from the shared contact footer. | K5 I1 |
+| 121 | Remove Upwork earnings and space the remaining three metrics evenly in one row. | K4 I1 |
+| 122 | Explain the Upwork engineer’s responsibility for project management, scheduling, interface design, system architecture and delivery in Work history. | G2 K4 I1 |
+| 123 | Give Education subtle pixel artwork for graduation and the navigation thesis. Keep the original GUC emblem. | G3 K4 I1 |
+| 124 | Use one icon for the Languages heading with the same placement, sizing and hover as the skill icons. | G4 K4 |
+| 125 | Match the full illustrated spacebar, distinguish hover from play and toggle the typing sprint with the illustrated key or focused keyboard control. | K2 I1 |
+| 126 | Fit typing results to the CRT glass, keep focus on Replay, and verify WPM against timed samples and mistakes. | K2 I1 |
+| 127 | Inset the original portrait inside the CRT bezel. Apply subtle screen shading and scanlines to the glass while keeping the photo in full color. | K2 I1 |
+| 128 | Match the Work history computer and briefcase to the monochrome Skills and Upwork icons. Change the entire drawing to the hover color while retaining the cursor and lid animations. | K4 I1 |
+| 129 | Remove the horizontal rule between the three Upwork labels and their numbers in both themes. | K4 I1 |
+| 130 | Title the gallery Projects and keep its separate project count and existing destinations. | K3 |
+| 131 | Follow the hero with standalone About me, Projects, Work on Upwork, Work history, Education, Skills with Languages, GitHub and Get in touch. Keep the shortcuts in reading order. | K1 K2 K3 K4 I1 |
+| 132 | Fit the Enter key to the illustrated keyboard during the mouse Easter egg. Match the spacebar bevel, keep the return arrow visible and move only the cap with the paw. | K2 I1 |
+| 133 | Use a bound thesis and pencil for the thesis entry in Education. Keep the artwork legible at phone size and animate the pencil on hover. | G5 K4 I1 |
+| 134 | Bring the landing page to life with a brief CRT power-on before Cairo and coordinated pixel reveals. Keep controls usable throughout and avoid replay on theme or Easter egg changes. | K1 K2 I1 |
+| 135 | End Pong at the first score of three. Show a pixel win or loss, final score and explicit Rematch button in the monitor. Make the rival beatable with slower movement and a reaction delay. | K2 I1 |

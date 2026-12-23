@@ -1,34 +1,33 @@
 import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
-import { Header, Footer, Skip } from '@/components/Chrome'
+import { GeistMono } from 'geist/font/mono'
+import { Header, Footer, SkipLink } from '@/components/Press'
+import { ReposProvider } from '@/components/GitHubData'
 import { profile } from '@/content/site'
-import { pictures } from '@/content/pictures'
-import './globals.css'
-import './refresh.css'
-import './surface.css'
-import './dialog.css'
-import './experience.css'
-import './motion.css'
+import './workstation.css'
+import './silhouettes.css'
+import './prints.css'
 import './cv.css'
-import './profile.css'
-import './repositories.css'
-import './glass.css'
-import LiquidLight from '@/components/LiquidLight'
+import './type.css'
+import './bio.css'
+import './screens.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.origin),
   title: { default: 'Mina Tamer · Full-Stack Software Engineer', template: '%s · Mina Tamer' },
   description: 'Mina Tamer, a full-stack software engineer in Cairo building web and mobile apps with React, Next.js, Python and AI integrations.',
-  openGraph: { siteName: 'Mina Tamer', images: [pictures['media/mina.jpg'].src] },
+  openGraph: { siteName: 'Mina Tamer' },
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" data-theme="dark" className={GeistSans.variable}>
+  return <html lang="en" data-scroll-behavior="smooth" className={GeistSans.variable+' '+GeistMono.variable} suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{__html:"try{if(localStorage.getItem('mt.ink')==='dark')document.documentElement.dataset.mode='dark'}catch{}"}} /></head>
     <body id="top">
-      <LiquidLight/>
-      <Skip/>
-      <Header />
-      <main id="main" className="wrap">{children}</main>
-      <Footer />
+      <SkipLink/>
+      <ReposProvider><div className="wrap">
+        <Header/>
+        <main id="main">{children}</main>
+        <Footer/>
+      </div></ReposProvider>
     </body>
   </html>
 }

@@ -102,7 +102,10 @@ export default function CvPreview(){
   const ready=status==='ready'
   return <>
     <button className="button secondary liquid view-cv" ref={opener} aria-haspopup="dialog" aria-controls="cv-preview" onClick={open}>
-      <FileText/>View Full CV (PDF)
+      <svg aria-hidden viewBox="0 0 20 22" fill="currentColor" shapeRendering="crispEdges">
+        <path fillRule="evenodd" d="M2 0h11v2h2v2h2v2h2v16H2zM4 2v18h13V8h-6V2zm9 2v2h2V4z"/>
+        <path d="M6 10h9v2H6zm0 4h7v2H6z"/>
+      </svg>View PDF
     </button>
     <dialog id="cv-preview" ref={dialog} className="cv-reader" aria-labelledby="cv-title"
       onCancel={e=>{e.preventDefault();close()}}

@@ -1,12 +1,14 @@
 'use client'
 
 import {useEffect,useRef,useState} from 'react'
+import {Stamp} from './Stamp'
+import {Counter} from './Counter'
 import {facts} from '@/content/site'
 
 const number = new Intl.NumberFormat('en-US')
 type Stat = (typeof facts)[number]
 
-function Metric({label,amount,suffix,unit}:Stat){
+function Metric({label,amount,suffix,icon}:Stat){
   const cell=useRef<HTMLDivElement>(null)
   // The static export and accessible name always carry the confirmed value.
   const [shown,setShown]=useState<number>(amount)
@@ -32,17 +34,14 @@ function Metric({label,amount,suffix,unit}:Stat){
     observer.observe(node)
     return ()=>{observer.disconnect();cancelAnimationFrame(frame)}
   },[amount])
-  const final=number.format(amount)+suffix+(unit?' '+unit:'')
   return <div ref={cell}>
-    <dt>{label}</dt>
-    <dd aria-label={final}>
-      <span aria-hidden="true">{number.format(shown)}{suffix===' figures'&&shown===1?' figure':suffix}
-        {unit&&<> <span className="currency">{unit}</span></>}
-      </span>
+    <dt><Stamp name={icon}/>{label}</dt>
+    <dd aria-label={number.format(amount)+suffix}>
+      <Counter value={number.format(shown)+suffix}/>
     </dd>
   </div>
 }
 
 export default function UpworkStats(){
-  return <dl className="numbers liquid">{facts.map(stat=><Metric key={stat.label} {...stat}/>)}</dl>
+  return <dl className="numbers">{facts.map(stat=><Metric key={stat.label} {...stat}/>)}</dl>
 }

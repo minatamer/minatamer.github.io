@@ -49,7 +49,7 @@ export async function loadRepos(signal:AbortSignal,links:Map<string,string|null>
     const list=await get(api+'?type=owner&sort=full_name&per_page=100&page='+page,signal)
     if(!Array.isArray(list))throw Error('Unexpected GitHub response')
     for(const r of list){
-      if(r.private!==false||r.owner?.login?.toLowerCase()!=='minatamer')throw Error('Invalid repository owner or visibility')
+      if(r.private!==false||(r.visibility!=null&&r.visibility!=='public')||r.owner?.login?.toLowerCase()!=='minatamer')throw Error('Invalid repository owner or visibility')
       rows.push({name:r.name,language:r.language,pushedAt:r.pushed_at,source:'',project:null})
     }
     if(list.length<100)return verifyRepos(rows,links)

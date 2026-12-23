@@ -42,3 +42,16 @@ test('rate limits and network failures reject before updating',async t=>{
   await assert.rejects(loadRepos(signal,links))
   await assert.rejects(loadActivity(signal))
 })
+
+
+test('reject internal, foreign and unconfirmed results even alongside public ones',async t=>{
+  let invalid
+  t.mock.method(globalThis,'fetch',async (url,options)=>{
+    assert.equal(options.credentials,'omit')
+    assert.equal(options.cache,'no-store')
+    return Response.json([repo('visible'),{...repo('skip'),...invalid}])
+  })
+  for(invalid of [{visibility:'internal'},{private:true},{private:undefined},{owner:{login:'someone-else'}}]){
+    await assert.rejects(loadRepos(signal,links),/owner or visibility/)
+  }
+})

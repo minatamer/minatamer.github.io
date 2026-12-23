@@ -1,0 +1,130 @@
+/* The normal print stays in place until its full-color sheet has loaded.
+   A quick change of ink avoids ghosting the two slightly different outlines. */
+.ink { pointer-events:none; isolation:isolate }
+.ink, .ink span, .ink .edition, .ink .folder-mouth, .ink svg {
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.ink { height:auto; aspect-ratio:1.5; margin:auto }
+.ink .original {
+  background:url(/pixel/prints.png) var(--gx) var(--gy) / 300% 300% no-repeat;
+  mask-size:300% 300%; mask-position:var(--gx) var(--gy); mask-repeat:no-repeat;
+  filter:var(--art)
+}
+.ink .paint {
+  width:300%;height:300%;max-width:none;position:absolute;
+  left:calc(-2 * var(--gx));top:calc(-2 * var(--gy));
+  mask-size:100% 100%;mask-repeat:no-repeat
+}
+.edition { display:none; overflow:hidden }
+.print { --plate:none; --mono:block }
+.animate:is(:focus-visible,:active) .print, .intro-case .print:active,
+.grid:not(:has(.case:focus-visible)) .case.lit .print {
+  --plate:block; --mono:none
+}
+@media (hover:hover) {
+  .animate:hover .print, .intro-case .print:hover { --plate:block; --mono:none }
+}
+@media (hover:none) {
+  .intro-case .print { --plate:block; --mono:none }
+}
+.ink[data-ready=true] .original { display:var(--mono) }
+.ink[data-ready=true] .edition { display:var(--plate); animation:develop .18s steps(5) }
+@keyframes develop { from{filter:saturate(.25)} to{filter:saturate(1)} }
+
+/* Booking: a reply, a reserved slot, then a confirmation. */
+.p0 .typing { animation:typing 2.6s steps(4) infinite }
+.p0 .beat-1 { animation-delay:.12s }
+.p0 .beat-2 { animation-delay:.24s }
+.p0 .date-mark { animation:book 2.6s steps(4) infinite; transform-box:fill-box; transform-origin:center }
+.p0 .confirmation { stroke-dasharray:92; animation:accept 2.6s steps(8) infinite }
+.p0 .chime { transform-origin:79% 33%; animation:chime 2.6s steps(5) infinite }
+@keyframes typing { 0%,22%,100% {translate:0} 8%,14% {translate:0 -10px} }
+@keyframes book { 0%,20%,100% {scale:0} 30% {scale:1.1} 36%,90% {scale:1} }
+@keyframes accept { 0%,25%,100% {stroke-dashoffset:92} 45%,93% {stroke-dashoffset:0} }
+@keyframes chime { 0%,44%,83%,100% {scale:0} 54% {scale:1.1} 60%,74% {scale:1} }
+
+/* The invoice slides inside the mouth of the yellow folder. */
+.p1 .invoice { animation:invoice 2.8s steps(10) infinite }
+.p1 .chart { animation:bars 2.8s steps(6) infinite both }
+.p1 .bar-two { animation-delay:.13s }
+.p1 .bar-three { animation-delay:.26s }
+@keyframes invoice { 0%,100% {translate:0 17%} 22%,81% {translate:0} }
+@keyframes bars {
+  0%,11%,100% {translate:0 4%;opacity:0}
+  15% {opacity:1} 22% {translate:0 -1.6%}
+  28%,78% {translate:0;opacity:1} 88% {translate:0 2%;opacity:0}
+}
+
+/* Fresh bread behind the striped awning. */
+.p2 .loaf { animation:fresh-bread 2.1s steps(5) infinite }
+.p2 .aroma { animation:steam 2.1s steps(7) infinite }
+[data-mode=dark] .air-trail { filter:invert(1) sepia(.4) }
+.p2 .oven-glint { transform-box:fill-box; transform-origin:center; animation:glaze 2.1s steps(5) infinite }
+@keyframes fresh-bread {
+  0%,47%,100% {translate:0} 19% {translate:0 -3%} 34% {translate:0 -.5%} 40% {translate:0 -1%}
+}
+@keyframes steam {
+  0%,12% {translate:0 15px;opacity:0} 32% {translate:-3px 8px;opacity:1}
+  57% {translate:1px 0;opacity:1} 86%,100% {translate:-2px -9px;opacity:0}
+}
+@keyframes glaze { 0%,45%,100% {scale:0} 20% {scale:1.12} 25% {scale:1} }
+
+/* Morning light crosses Roomedy's window and wakes the laptop. */
+.p3 .sky-color { animation:light-in 4.5s steps(12) infinite }
+.p3 .sunrise { animation:horizon 4.5s steps(15) infinite }
+.p3 .sunbeams { animation:rays-in 4.5s steps(4) infinite }
+.p3 .desk-light { animation:desk-light 4.5s steps(6) infinite }
+@keyframes light-in { 0%,100% {fill:#35356e} 15%,82% {fill:#ed7951} 28%,68% {fill:#3994ea} }
+@keyframes horizon {
+  0%,100% {translate:-33px 40px} 29% {translate:-9px -1px}
+  42%,61% {translate:0} 86% {translate:20px 34px} 90% {translate:20px 47px}
+}
+@keyframes rays-in { 0%,35%,71%,100% {opacity:0} 43%,59% {opacity:1} }
+@keyframes desk-light { 0%,15%,75%,100% {opacity:0} 25%,65% {opacity:1} }
+
+/* Speech is transcribed line by line. */
+.p4 .wavebar {
+  fill:#147951;transform-box:fill-box;transform-origin:center;
+  animation:sound 1.16s steps(6) infinite
+}
+[data-mode=dark] .p4 .wavebar {fill:#7ddaa6}
+.p4 .transcript { transform-box:fill-box; transform-origin:right; animation:transcribe 3s steps(9) infinite }
+.p4 .transcript:nth-child(2) {animation-delay:.32s}
+.p4 .transcript:nth-child(3) {animation-delay:.64s}
+.p4 .transcript:nth-child(4) {animation-delay:.96s}
+@keyframes sound {0%,100% {scale:1 .36} 25% {scale:1 1.04} 48% {scale:1 .5} 65% {scale:1 .8} 85% {scale:1 .24}}
+@keyframes transcribe {0%,100% {scale:1} 16%,58% {scale:0} 59%,98% {scale:1}}
+
+/* Keep the frame edges and sprockets still while the scenery travels. */
+.p5 .landscape {animation:roll 3.4s steps(32) infinite}
+.p5 .pause-icon {animation:playback 3.4s steps(1) infinite}
+@keyframes roll {0%,11% {translate:0} 84%,100% {translate:-100px 0}}
+@keyframes playback {0%,84%,100% {opacity:0} 11% {opacity:1}}
+
+/* The hanger settles, the price tag swings on its string, then the ink shines. */
+.p6 .edition {transform-origin:41% 16%; animation:shirt 3.1s steps(13) infinite}
+.p6 .swing-tag {transform-origin:68.15% 43%; animation:swing-tag 3.1s steps(12) infinite}
+.p6 .spark {transform-origin:24.2% 21.4%; animation:glint 3.1s steps(5) infinite}
+.p6 .stitch {transform-origin:center; transform-box:fill-box; animation:glint 3.1s .42s steps(5) infinite}
+@keyframes shirt {
+  0%,51%,100% {rotate:0deg;translate:0}
+  12% {rotate:3deg;translate:0 -2%} 26% {rotate:-1.8deg;translate:0 -.6%}
+  39% {rotate:.8deg}
+}
+@keyframes swing-tag {
+  0%,69%,100% {rotate:0deg} 12% {rotate:-13deg} 26% {rotate:16deg}
+  39% {rotate:-8deg} 50% {rotate:5deg} 60% {rotate:-2deg}
+}
+@keyframes glint {0%,14%,47%,100% {scale:0} 24% {scale:1.12} 29%,34% {scale:1}}
+
+/* Save to disk and send mail. */
+.p7 .floppy-disk {animation:disk 2.7s steps(7) infinite}
+.p7 .code-type {transform-box:fill-box;transform-origin:right;animation:code-type 2.7s steps(3) infinite}
+.p7 .terminal {animation:cursor-blink 2.7s steps(1) infinite}
+@keyframes disk {0%,43%,88%,100% {translate:0} 59%,70% {translate:2% -4%}}
+@keyframes code-type {0%,100% {scale:1 1} 34%,93% {scale:0 1}}
+@keyframes cursor-blink {0%,32%,52%,73%,94%,100% {opacity:0} 33%,62%,83% {opacity:1}}
+.p8 .plane {animation:fly 2.5s steps(11) infinite}
+.p8 .air-trail {animation:postmark 2.5s steps(5) infinite}
+@keyframes fly {0%,100% {translate:0} 15% {translate:-1% 1%} 40%,55% {translate:6% -5%}}
+@keyframes postmark {0%,25%,70%,100% {opacity:0;translate:-2% 0} 42%,51% {opacity:1;translate:1% 0}}

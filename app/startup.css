@@ -1,0 +1,108 @@
+/* Run a print head along the existing rule without moving the header controls. */
+.wrap:has(> main > .hero) > header { position: relative }
+.wrap:has(> main > .hero) > header::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 100% 0 auto;
+  height: var(--edge);
+  background: linear-gradient(90deg, transparent 50%, var(--accent) 50% calc(50% + 1em), var(--paper) 0) 0 0 / 200% 100% no-repeat;
+  animation: print-rule .4s steps(28);
+}
+@keyframes print-rule { from { background-position: 100% 0 } }
+
+/* Stop in the gutter before each letter on the 89 × 8 grid. The period is the cursor. */
+.hero h1 svg {
+  --column: 86;
+  animation: type-name .54s step-end;
+}
+.hero h1 path:first-child {
+  clip-path: inset(0 calc((89.5 - var(--column)) / 89 * 100%) 0 0) view-box;
+}
+.hero h1 path:last-child {
+  transform-origin: bottom;
+  transform: translateX(calc((var(--column) - 86) * 1px)) scaleY(var(--cursor, 1));
+}
+@keyframes type-name {
+  0%   { --column: 11; --cursor: 2 }
+  11%  { --column: 15 }
+  20%  { --column: 25 }
+  31%  { --column: 35 }
+  46%  { --column: 47 }
+  55%  { --column: 57 }
+  66%  { --column: 68 }
+  76%  { --column: 76 }
+  85%  { --column: 86; --cursor: 2 }
+  94%  { --column: 86; --cursor: 1.5 }
+  100% { --column: 86; --cursor: 1 }
+}
+
+/* Print the next two lines in bands. Links stay in their final hit areas. */
+.hero .role { animation: print-row .23s steps(9) .16s backwards }
+.hero .location { animation: print-row .2s steps(7) .27s backwards }
+@keyframes print-row {
+  from { clip-path: inset(0 0 100% 0) }
+  to { clip-path: inset(0) }
+}
+.hero .social a { animation: ink-in .18s steps(5) .34s backwards }
+.hero .social a:nth-child(2) { animation-delay: .39s }
+.hero .social a:nth-child(3) { animation-delay: .44s }
+.hero + .topic-reader { animation: ink-in .32s steps(8) .24s backwards }
+.hero .social a:is(:focus-visible, :hover), .hero + .topic-reader:focus-within { --initial-ink: 1 }
+@keyframes ink-in { from { opacity: var(--initial-ink, .5) } }
+
+/* The glass stays in its original frame. A hot dot stretches into a horizontal
+   beam, the picture opens from the centre and a single scan passes over it. */
+@media (scripting: enabled) {
+  .desk[data-power=standby] .cairo { visibility: hidden }
+  .desk[data-power=standby] .crt::before {
+    content: "";
+    position: absolute;
+    inset: 48% 48.4%;
+    background: #ffae58;
+    animation: standby .65s steps(5) infinite alternate;
+  }
+}
+@keyframes standby { from { opacity: .4 } }
+.desk[data-power=starting] .crt { --warmup: .94s }
+.desk[data-power=starting] .cairo { animation: tube-open var(--warmup) linear }
+.desk[data-power=starting] .crt::before,
+.desk[data-power=starting] .crt::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+.desk[data-power=starting] .crt::before {
+  inset: 48% 0;
+  background: #fff3c9;
+  box-shadow: 0 0 3px 1px #ffac52, 0 0 12px 2px #fb7424;
+  animation: tube-beam var(--warmup) linear;
+}
+.desk[data-power=starting] .crt::after {
+  inset: 0;
+  background:
+    repeating-linear-gradient(transparent 0 2px, #21160955 2px 4px),
+    linear-gradient(transparent 0 36%, #ffa55152 48%, #ffe6ac9c 50%, transparent 52%) 0 100% / 100% 230%;
+  animation: tube-scan var(--warmup) linear;
+}
+@keyframes tube-beam {
+  0%, 10% { transform: scaleX(.032); opacity: .68 }
+  16% { transform: scaleX(.11); opacity: 1 }
+  34% { transform: scaleX(.96); opacity: 1 }
+  41% { transform: scaleX(1); opacity: .92 }
+  54%, 100% { transform: scaleX(1); opacity: 0 }
+}
+@keyframes tube-open {
+  0%, 35% { clip-path: inset(50% 0); opacity: .48 }
+  43% { clip-path: inset(46% 0) }
+  63% { clip-path: inset(4% 0); opacity: .95 }
+  72%, 100% { clip-path: inset(0); opacity: 1 }
+}
+@keyframes tube-scan {
+  0%, 52% { opacity: 0; background-position: 0 0, 0 100% }
+  65% { opacity: .84 }
+  84% { opacity: .5 }
+  100% { opacity: 0; background-position: 0 0, 0 0 }
+}
