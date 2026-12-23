@@ -1,4 +1,0 @@
-interface:
-  display_name: "Mina Tamer Portfolio Design"
-  short_description: "Design and review Mina’s single-page portfolio"
-  default_prompt: "Use $minatamer-portfolio-design to design or review this portfolio change across the single page and its dialogs. Always QA multiple sizes each of phone, tablet and desktop in Codex."

@@ -3,10 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const root = fs.realpathSync(fileURLToPath(new URL('../../../../', import.meta.url)));
+const root = fs.realpathSync(fileURLToPath(new URL('../', import.meta.url)));
 const argv = process.argv.slice(2);
 function usage(status) {
-  console.log('node check-media.mjs [--ratios 4:3,3:2,16:10,16:9]');
+  console.log('node scripts/check-media.mjs [--ratios 4:3,3:2,16:10,16:9]');
   process.exit(status);
 }
 if (argv[0] === '--help') usage(0);
@@ -74,7 +74,7 @@ function crop(width, height, {label,ratio}) {
 }
 
 const errors=[], notes=[], slugs=new Set(), covers=new Set();
-let figures=0, screens=0, reviews=0;
+let figures=0, screens=0;
 function inspect(name, who) {
   try {
     const size = dimensions(name);
@@ -93,7 +93,6 @@ function run() {
       continue;
     }
     slugs.add(slug);
-    if (item.editorial?.status==='draft') reviews++;
     const size=inspect(item.thumbnail,slug+' cover');
     if (size) {
       if (covers.has(item.thumbnail)) notes.push(slug+' shares its thumbnail with another project');
@@ -114,7 +113,7 @@ function run() {
     if (!hasScreen) notes.push(slug+' has no in-product screenshot');
   }
   console.log(slugs.size+' projects, '+covers.size+' distinct covers, '+figures+
-    ' gallery images, '+screens+' screenshots, '+reviews+' drafts.');
+    ' gallery images, '+screens+' screenshots.');
   for (const note of notes) console.log('Review: '+note);
   console.log('Header dimensions only. Check image orientation, crop, readability and publication rights visually.');
 }

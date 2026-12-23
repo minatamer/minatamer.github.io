@@ -7,3 +7,7 @@ next-env.d.ts
 *.log
 .DS_Store
 /public/cv-worker.js
+
+# Local development instructions
+/.agents/
+/AGENTS.md

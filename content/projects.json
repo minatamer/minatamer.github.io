@@ -132,12 +132,7 @@
         "caption": "Staff can update the guides the assistant uses to answer customer questions.",
         "kind": "screenshot"
       }
-    ],
-    "editorial": {
-      "status": "owner-supplied",
-      "roleAndCopyConfirmed": true,
-      "mediaNote": "Fourteen Choreograph screenshots supplied by Mina in this order. The 4:3 cover is unchanged."
-    }
+    ]
   },
   {
     "slug": "retrosum",
@@ -253,12 +248,7 @@
         "caption": "Each workspace has its own display name and dashboard currency.",
         "kind": "screenshot"
       }
-    ],
-    "editorial": {
-      "status": "owner-supplied",
-      "roleAndCopyConfirmed": true,
-      "mediaNote": "Ten screenshots from Mina. Show the two long pages as landscape detail views of the charts and the first invoice."
-    }
+    ]
   },
   {
     "slug": "bagged",
@@ -362,12 +352,7 @@
         "caption": "The final preview keeps the same headline and photo together in a full-screen layout.",
         "kind": "screenshot"
       }
-    ],
-    "editorial": {
-      "status": "owner-supplied",
-      "roleAndCopyConfirmed": true,
-      "mediaNote": "Ten original screenshots from Mina, from the WordPress demo through the updated Bakery homepage."
-    }
+    ]
   },
   {
     "slug": "roomedy",
@@ -504,12 +489,7 @@
         "caption": "Compare Medy’s proposed layout with the original positions before accepting or canceling the changes.",
         "kind": "screenshot"
       }
-    ],
-    "editorial": {
-      "status": "owner-supplied",
-      "roleAndCopyConfirmed": true,
-      "mediaNote": "Fourteen original screenshots from Mina, from photo selection to reviewing Medy’s proposed furniture layout."
-    }
+    ]
   },
   {
     "slug": "screenpilot",
@@ -568,12 +548,7 @@
         "caption": "Recruiters can trace each fact back to the conversation and see where the evidence is incomplete.",
         "kind": "screenshot"
       }
-    ],
-    "editorial": {
-      "status": "media-review",
-      "roleAndCopyConfirmed": true,
-      "nextCapture": "Five owner-supplied demo screenshots. Retain the synthetic candidate example for public review."
-    }
+    ]
   },
   {
     "slug": "clipbuilder",
@@ -678,12 +653,7 @@
         "caption": "Move the square video up or down within the vertical frame to leave space for the title.",
         "kind": "screenshot"
       }
-    ],
-    "editorial": {
-      "status": "owner-supplied",
-      "roleAndCopyConfirmed": true,
-      "mediaNote": "Ten original screenshots from Mina. Keep the final square video preview within its complete editor screenshot."
-    }
+    ]
   },
   {
     "slug": "retailor",
@@ -780,11 +750,6 @@
         "caption": "The owner can trace a day’s net sales back to individual orders, including the $115.80 checkout.",
         "kind": "screenshot"
       }
-    ],
-    "editorial": {
-      "status": "owner-supplied",
-      "roleAndCopyConfirmed": true,
-      "mediaNote": "Nine original screenshots from Mina. The FORME checkout, orders and sales figures are demo data."
-    }
+    ]
   }
 ]

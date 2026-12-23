@@ -19,7 +19,7 @@ const projects=JSON.parse(text('content/projects.json'))
 const slugs=['choreograph','retrosum','bagged','roomedy','screenpilot','clipbuilder','retailor']
 const exported=slug=>text('out/work/'+slug+'/index.html').replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!--.*?-->/g,'')
 const contains=(html,t)=>assert.ok(html.includes(t),'Missing '+t)
-test('B, K1 · Light first paint, manual theme, home and contact',()=>{
+test('Light first paint, manual theme, home and contact',()=>{
   const header=between('<header','</header>')
   assert.equal(header.match(/<button\b/g)?.length,2)
   assert.match(header,/Mina Tamer home.*Switch to dark mode.*aria-controls="contact".*Get in touch/s)
@@ -34,7 +34,7 @@ test('B, K1 · Light first paint, manual theme, home and contact',()=>{
   assert.doesNotMatch(footer,/Back to top|href="#top"/)
   assert.equal(text('out/sitemap.xml').match(/<loc>/g)?.length,8)
 })
-test('K1 · About and Projects stand alone and the section shortcuts follow reading order',()=>{
+test('About and Projects stand alone and the section shortcuts follow reading order',()=>{
   const sections=[...page.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1])
   assert.deepEqual(sections,['about','work','upwork','experience','education','skills','github'])
   assert.match(page,/class="hero".*?<\/section><section id="about".*?<\/section><section id="work".*?<\/section><section id="upwork"/s)
@@ -42,7 +42,7 @@ test('K1 · About and Projects stand alone and the section shortcuts follow read
   assert.deepEqual([...dock.matchAll(/aria-controls="([^"]+)"/g)].map(m=>m[1]),['about','work','experience','github','contact'])
   assert.match(dock,/>About<.*>Projects<.*>Experience<.*>GitHub<.*>Contact</s)
 })
-test('C, K2 · Cairo hero, concealed portrait and original five personal topics',()=>{
+test('Cairo hero, concealed portrait and original five personal topics',()=>{
   const hero=between('class="hero"','id="about"')
   assert.match(hero,/aria-label="Mina Tamer".*Full-stack software engineer.*Cairo, Egypt.*GitHub.*LinkedIn.*Upwork/s)
   assert.equal(hero.match(/<a /g)?.length,3)
@@ -73,7 +73,7 @@ test('C, K2 · Cairo hero, concealed portrait and original five personal topics'
   for(const project of projects)assert.ok(!notes.includes(project.name))
   assert.match(notes,/full-time engineer for Upwork clients across multiple projects.*development and QA.*If a bug is spotted.*What I build.*working prototype.*test the full workflow.*Codex and Claude Code.*My usual setup.*Google Cloud Run/s)
 })
-test('D, K3 · Seven linked illustrations and one distinct animation per project',()=>{
+test('Seven linked illustrations and one distinct animation per project',()=>{
   assert.deepEqual(projects.map(p=>p.slug),slugs)
   const grid=between('id="work"','id="upwork"')
   contains(grid,'id="work-title">Projects</h2>')
@@ -91,7 +91,7 @@ test('D, K3 · Seven linked illustrations and one distinct animation per project
   }
   assert.doesNotMatch(grid,/View project|Previous featured|deck-count/)
 })
-test('D, K3 · Role, links, skills, deliverables and gallery survive every route',()=>{
+test('Role, links, skills, deliverables and gallery survive every route',()=>{
   let count=0
   for(const [i,item] of projects.entries()){
     const root='out/work/'+item.slug+'/'
@@ -134,7 +134,7 @@ test('D, K3 · Role, links, skills, deliverables and gallery survive every route
   }
   assert.equal(count,70)
 })
-test('D5 · Retrosum retains ten source files with two identified scrolls',()=>{
+test('Retrosum retains ten source files with two identified scrolls',()=>{
   const {gallery,thumbnail}=JSON.parse(text('content/projects.json')).find(item=>item.slug==='retrosum')
   assert.equal(thumbnail,'media/retrosum.webp')
   assert.equal(gallery.length,10)
@@ -152,12 +152,12 @@ test('D5 · Retrosum retains ten source files with two identified scrolls',()=>{
   }
 })
 
-test('K3 · Only the eight landscape Retrosum pictures are displayed',()=>{
+test('Only the eight landscape Retrosum pictures are displayed',()=>{
   const html=exported('retrosum')
   assert.doesNotMatch(html,/retrosum-06-|retrosum-09-/)
   assert.match(html,/retrosum-01-home.*Show Dashboard.*Show Ask Retro.*Show Settings/s)
 })
-test('E, K4 · Only live public repository data can reach the list',()=>{
+test('Only live public repository data can reach the list',()=>{
   const github=between('id="github"','</main>')
   assert.match(github,/GitHub.*class="activity".*<details id="repos".*Checking public repositories/s)
   assert.doesNotMatch(page,/github\.com\/minatamer\//)
@@ -166,7 +166,7 @@ test('E, K4 · Only live public repository data can reach the list',()=>{
   assert.doesNotMatch(provider,/repositories\.json/)
   assert.match(text('components/PublicCode.tsx'),/Search repositories.*Filter by primary language/s)
 })
-test('F, K4 · Three Upwork metrics without earnings, status or date rows',()=>{
+test('Three Upwork metrics without earnings, status or date rows',()=>{
   const work=between('id="upwork"','id="experience"')
   assert.match(work,/Work on Upwork.*Upwork profile.*class="numbers"/s)
   assert.doesNotMatch(work,/class="date"|4 completed|1 in progress|December 2026|earnings|figures USD/i)
@@ -174,7 +174,7 @@ test('F, K4 · Three Upwork metrics without earnings, status or date rows',()=>{
   assert.deepEqual([...work.matchAll(/<dd aria-label="([^"]+)"/g)].map(m=>m[1]),['100%','1,181','5'])
   assert.doesNotMatch(page,/Rising Talent|\$20[kK]|20,000/)
 })
-test('G, K4 · Work history connects two dated roles, newest first',()=>{
+test('Work history connects two dated roles, newest first',()=>{
   const career=between('id="experience"','id="education"')
   assert.match(career,/aria-labelledby="career-heading".*id="career-heading">Work history<\/h2>/s)
   const jobs=between('<ol class="timeline"','</ol>')
@@ -182,7 +182,7 @@ test('G, K4 · Work history connects two dated roles, newest first',()=>{
   assert.equal(jobs.match(/class="job-marker" aria-hidden="true"/g)?.length,2)
   assert.match(jobs,/Oct 2025.*Present.*Full-Stack Software Engineer.*Independent · Upwork.*Jun 2023.*Nov 2024.*Full-Stack Developer.*O-Projects/s)
 })
-test('G · Original CV download, work copy and full-color university symbol',()=>{
+test('Original CV download, work copy and full-color university symbol',()=>{
   const digest=createHash('sha256').update(readFileSync('out/Mina-Tamer-CV.pdf')).digest('hex')
   assert.equal(digest,'21fc28a8748fccef92d4bfbecfd42e0c3fc811ca43739cc0bbf034cef8298621')
   const work=between('id="experience"','id="education"')
@@ -199,7 +199,7 @@ test('G · Original CV download, work copy and full-color university symbol',()=
   assert.doesNotMatch(text('app/type.css'),/\.guc-symbol[^{]*\{[^}]*filter:/)
 })
 
-test('G, K4 · Four skill categories, original university symbol and language levels',()=>{
+test('Four skill categories, original university symbol and language levels',()=>{
   const skills=between('id="skills"','</section>')
   assert.equal(skills.match(/class="capability"/g)?.length,4)
   assert.equal(skills.match(/class="stamp"/g)?.length,5)
@@ -209,7 +209,7 @@ test('G, K4 · Four skill categories, original university symbol and language le
   assert.deepEqual([...langs.matchAll(/<(?:b|p)>([^<]+)</g)].map(m=>m[1]),
     ['Arabic','Native','English','Fluent','French','Low-intermediate','German','Low-intermediate'])
 })
-test('K1 · The exported portrait, desk and print sheet are local and intact',()=>{
+test('The exported portrait, desk and print sheet are local and intact',()=>{
   for(const file of ['mina','workstation','prints','prints-color']){
     const asset='pixel/'+file+'.png'
     assert.ok(readFileSync('out/'+asset).equals(readFileSync('public/'+asset)))
@@ -224,7 +224,7 @@ test('K1 · The exported portrait, desk and print sheet are local and intact',()
   assert.doesNotMatch(icon,/prefers-color-scheme/)
   assert.match(page,/<link rel="icon" href="\/icon\.svg\?[^"]+"/)
 })
-test('K2 · Paddle bounds, deflection, scoring, game over and a clean restart',()=>{
+test('Paddle bounds, deflection, scoring, game over and a clean restart',()=>{
   const m=newMatch()
   for(let i=0;i<20;i++)advance(m,-50,.016)
   assert.equal(m.player,16)
@@ -245,7 +245,7 @@ test('K2 · Paddle bounds, deflection, scoring, game over and a clean restart',(
   assert.equal(advance(fresh,80,.016),true)
   assert.equal(fresh.them,1)
 })
-test('K2 · Both sides can close out a tied game at three and the score stays final',()=>{
+test('Both sides can close out a tied game at three and the score stays final',()=>{
   for(const playerWins of [true,false]){
     const m={...newMatch(),us:2,them:2,x:playerWins?202:-2,vx:playerWins?120:-120}
     assert.equal(winnerOf(m),null)
@@ -258,7 +258,7 @@ test('K2 · Both sides can close out a tied game at three and the score stays fi
     assert.equal(winnerOf(newMatch()),null)
   }
 })
-test('K2 · The CPU returns the opening serve but can be beaten with angled shots',()=>{
+test('The CPU returns the opening serve but can be beaten with angled shots',()=>{
   for(const fps of [30,60,120]){
     const m=newMatch()
     let returns=0
@@ -274,7 +274,7 @@ test('K2 · The CPU returns the opening serve but can be beaten with angled shot
     assert.equal(winnerOf(idle),'rival')
   }
 })
-test('K2 · Typing starts on a letter, tracks accuracy and stops at the deadline',()=>{
+test('Typing starts on a letter, tracks accuracy and stops at the deadline',()=>{
   let game=newSprint()
   const type=(key,now)=>{game=updateSprint(game,{type:'letter',key,now})}
   assert.equal(game.deck[0],'cairo')
@@ -295,7 +295,7 @@ test('K2 · Typing starts on a letter, tracks accuracy and stops at the deadline
   assert.deepEqual(sprintScore(game),{wpm:4,accuracy:83})
   assert.equal(updateSprint(game,{type:'letter',key:'x',now:23000}),game)
 })
-test('K2 · Leaving the keyboard pauses the sprint and preserves the current word',()=>{
+test('Leaving the keyboard pauses the sprint and preserves the current word',()=>{
   const first=updateSprint(newSprint(),{type:'letter',key:'c',now:100})
   const paused=updateSprint(first,{type:'pause',now:4100})
   assert.equal(paused.deadline,null)
@@ -308,7 +308,7 @@ test('K2 · Leaving the keyboard pauses the sprint and preserves the current wor
   assert.equal(done.deadline,null)
   assert.equal(newSprint().hits,0)
 })
-test('K2 · A 15-second sprint counts correct letters once, without awarding automatic spaces',()=>{
+test('A 15-second sprint counts correct letters once, without awarding automatic spaces',()=>{
   let game=newSprint()
   assert.deepEqual(sprintScore(game),{wpm:0,accuracy:0})
   for(let i=0;i<100;i++){
@@ -320,7 +320,7 @@ test('K2 · A 15-second sprint counts correct letters once, without awarding aut
   assert.equal(game.misses,5)
   assert.deepEqual(sprintScore(game),{wpm:76,accuracy:95})
 })
-test('K2 · Pauses and late events do not distort WPM or discard a partial word',()=>{
+test('Pauses and late events do not distort WPM or discard a partial word',()=>{
   let game={...newSprint(),deck:['cairo','pixel']}
   const type=now=>{game=updateSprint(game,{type:'letter',key:game.deck[game.index][game.cursor],now})}
   for(let i=0;i<25;i++)type(i*200)

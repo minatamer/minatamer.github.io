@@ -8,7 +8,7 @@
     "dev": "next dev -H 127.0.0.1",
     "build": "next build --webpack",
     "start": "node scripts/serve.mjs",
-    "check": "tsc --noEmit && node .agents/skills/minatamer-portfolio-design/scripts/check-media.mjs",
+    "check": "tsc --noEmit && node scripts/check-media.mjs",
     "test": "node --test scripts/test-feeds.mjs",
     "verify": "node --test scripts/test-portfolio.mjs",
     "refresh:activity": "node scripts/github.mjs"

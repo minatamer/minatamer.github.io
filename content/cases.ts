@@ -8,7 +8,6 @@ const icons: Record<string,string> = {
 function identity({slug,name}:typeof projects[number]){
   return {slug,name,icon:icons[slug]?'/marks/'+icons[slug]:null}
 }
-// Select only public fields. Never serialize the editorial notes into the client.
 export const cases=projects.map((p,index)=>({
   ...identity(p),
   title:p.sourceTitle.split(' | ')[0],summary:p.summary,photo:pictures[p.thumbnail],

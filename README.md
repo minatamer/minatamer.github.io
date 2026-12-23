@@ -18,62 +18,41 @@ The computer on the homepage has a view of the Nile. Try the orange key.
 | [ClipBuilder](https://tryclipbuilder.com/) | Cut a conversation into vertical clips and [time captions and camera moves](media/clipbuilder-06-timeline.png). |
 | [Retailor](https://tryretailor.com/) | Build a store from clothing photos and [trace a day’s sales to individual orders](media/retailor-09-sales.png). |
 
-## How the portfolio works
+## How it works
 
-I built the site with **Next.js, React and TypeScript**. The build exports the homepage and each [case study](app/work/%5Bslug%5D/page.tsx) as static HTML, with a shareable URL for each project.
+The site uses **Next.js, React and TypeScript**. It exports a static homepage and seven [project pages](app/work/%5Bslug%5D/page.tsx), each with its own URL.
 
-- **[The desk](components/Workstation.tsx)** layers interactive keys, a mouse and a floppy disk over pixel art. Both games run inside the monitor.
-- **[The gallery](components/Screens.tsx)** lets you swipe through screenshots, use the arrow keys or zoom in to read the interface.
-- **[GitHub activity](components/GitHubData.tsx)** starts with a saved contribution calendar. The site shows repositories and source links only after GitHub confirms they’re public.
-
-<details>
-<summary><strong>What can I do at the desk?</strong></summary>
-
-- **Orange key** opens [Pong](lib/nile.ts). Drag on the monitor or keyboard, or use ↑ and ↓. First to three wins. Press Space to pause and choose Rematch to play again.
-- **Spacebar on the desk** starts a [15-second typing sprint](lib/typing.ts). The clock starts on your first letter. The monitor shows your speed and accuracy at the end.
-- **Floppy disk** switches between the Cairo skyline and my photo.
-- **Mouse** lets a much smaller mouse loose on the keyboard.
-
-Press Esc or tap the same key on the desk to leave either game.
-
-</details>
+- **[Pixel art workstation](components/Workstation.tsx)** · The orange key starts Pong. The spacebar starts a 15-second typing test. Both run inside the monitor.
+- **[Project galleries](components/Screens.tsx)** · Swipe or use the arrow keys to browse screenshots. Zoom in to read the details.
+- **[GitHub activity](components/GitHubData.tsx)** · The calendar starts from a saved snapshot. Repository listings and source links appear once GitHub confirms they’re public.
 
 ## Run locally
 
-Run these commands from the repository root with **Node.js 24** and **npm**.
+With **Node.js 24** and **npm** installed, run the following from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [127.0.0.1:3000](http://127.0.0.1:3000/). You can run the site without API keys.
+Open [127.0.0.1:3000](http://127.0.0.1:3000/). No API keys are required.
 
-<details>
-<summary><strong>Build, test and preview the static site</strong></summary>
-
-Stop the dev server first if it’s using port 3000.
+## Build and test
 
 ```sh
 npm run build
 npm run check
 npm test
 npm run verify
-npm start
 ```
 
-The build writes the site to `out/`. The checks cover TypeScript, media, GitHub feeds and the exported pages. `npm start` serves that export on port 3000. Rebuild after source changes.
+The build writes the static site to `out/`. The checks cover TypeScript, project images, GitHub data, exported pages and game logic.
 
-</details>
+To preview the export, stop the development server and run `npm start`. Rebuild after source changes.
 
-<details>
-<summary><strong>Update the content</strong></summary>
+## Update the site
 
-- **Projects** appear in [catalog order](content/projects.json). Keep [stack labels](content/order.ts) and [illustrations](components/Print.tsx) aligned with the catalog.
-- **Screenshots** live in [media/](media/). Add each file and its caption to the project’s gallery. The [media script](scripts/media.mjs) generates image imports before development and production builds.
-- **Profile** details and Upwork figures live in [site.ts](content/site.ts). Edit [About me](components/Bio.tsx) and the [career timeline](components/Experience.tsx) separately.
-- **Before publishing**, review the CV and screenshots for personal or client information. Both the repository and the export include the original PDF.
-
-See [content notes](CONTENT.md) and [browser checks](QA.md) for the review history.
-
-</details>
+- [Project catalog](content/projects.json) sets the project order, descriptions and screenshot captions. Add images to [media/](media/). The [media script](scripts/media.mjs) generates imports before development and production builds.
+- [Stack labels](content/order.ts) and [project illustrations](components/Print.tsx) follow the catalog order.
+- [Profile](content/site.ts), [About me](components/Bio.tsx) and [work history](components/Experience.tsx) hold the personal details.
+- `npm run refresh:activity` updates the [contribution calendar](content/github.json) from the public GitHub profile.
