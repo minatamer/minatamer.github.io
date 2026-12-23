@@ -10,7 +10,7 @@ export function CodeLink({slug,thesis=false}:{slug?:string,thesis?:boolean}){
   if(status==='ready')return repo?<a className="ext" href={repo.source} {...outbound}>View code <Arrow/></a>:null
   if(thesis)return null
   if(status==='saved')return <button className="plain retry-code" onClick={retry}><RefreshCw size={16}/>Retry code link</button>
-  return <span className="lookup" role="status">Checking code link</span>
+  return <span className="lookup" role="status">Checking code</span>
 }
 
 export function PublicCode(){

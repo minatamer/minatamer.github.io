@@ -18,7 +18,7 @@
 .edition { display:none; overflow:hidden }
 .print { --plate:none; --mono:block }
 .animate:is(:focus-visible,:active) .print, .intro-case .print:active,
-.grid:not(:has(.case:focus-visible)) .case.lit .print {
+.print.in-view {
   --plate:block; --mono:none
 }
 @media (hover:hover) {

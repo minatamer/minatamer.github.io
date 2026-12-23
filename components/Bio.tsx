@@ -1,5 +1,6 @@
 'use client'
 import {useCallback, useState} from 'react'
+import {useSwipe} from './useSwipe'
 import {AudioLines, Boxes, Bot, BriefcaseBusiness, Cloud, Monitor, PanelsTopLeft, Puzzle, Server, Smartphone} from 'lucide-react'
 
 const setup = [
@@ -79,6 +80,7 @@ export default function Bio() {
   const [index, select] = useState(0)
   const total = topics.length
   const step = (offset: number) => select(current=>(current+offset+total)%total)
+  const swipe = useSwipe(step)
   return <section id="about" className="topic-reader" aria-labelledby="about-title">
     <div className="topic-head">
       <h2 id="about-title">About me</h2>
@@ -94,7 +96,7 @@ export default function Bio() {
         </button>)}
       </div>
     </div>
-    <div className="topic-body">
+    <div className="topic-body" {...swipe}>
       <TopicArt index={index}/>
       <div className="topic-copy" aria-live="polite" aria-atomic="true">
         {topics.map((topic,i)=><div key={topic.name} aria-hidden={index!==i}>

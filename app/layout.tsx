@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
-import { Header, Footer, SkipLink } from '@/components/Press'
+import { Header, Footer, SkipLink, ScrollInk } from '@/components/Press'
 import { ReposProvider } from '@/components/GitHubData'
 import { profile } from '@/content/site'
 import './workstation.css'
@@ -11,6 +11,7 @@ import './cv.css'
 import './type.css'
 import './bio.css'
 import './screens.css'
+import './handheld.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.origin),
@@ -23,6 +24,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <head><script dangerouslySetInnerHTML={{__html:"try{if(localStorage.getItem('mt.ink')==='dark')document.documentElement.dataset.mode='dark'}catch{}"}} /></head>
     <body id="top">
       <SkipLink/>
+      <ScrollInk/>
       <ReposProvider><div className="wrap">
         <Header/>
         <main id="main">{children}</main>

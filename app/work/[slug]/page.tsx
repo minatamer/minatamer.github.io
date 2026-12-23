@@ -23,6 +23,10 @@ export default async function Project({params}:Props){
   const i=cases.findIndex(p=>p.slug===slug)
   if(i<0)notFound()
   const p=cases[i]
+  // Group complete sentences for narrower reading widths without splitting Next.js.
+  const sentences=p.description.split(/(?<=\.) (?=[A-Z])/)
+  const first=sentences.slice(0,2).join(' ')
+  const rest=sentences.slice(2).join(' ')
   const frames=p.frames.flatMap(({photo,caption,alt,label},n)=>{
     // Skip the tall report scrolls. Only remove the captured browser gutter from the other frames.
     if(photo.height>photo.width)return []
@@ -46,7 +50,8 @@ export default async function Project({params}:Props){
       <Print index={i}/>
     </div>
     <div className="details"><Screens key={slug} frames={frames} name={p.name}/>
-      <div className="story"><h2>My role</h2><p className="position">{p.role}</p><p>{p.description}</p>
+      <div className="story"><h2>My role</h2><p className="position">{p.role}</p>
+        <p className="project-description">{first}{rest&&<> <span>{rest}</span></>}</p>
         <ProjectBuild slug={p.slug} deliverables={p.deliverables}/>
         <ProjectSkills skills={p.skills}/>
       </div>

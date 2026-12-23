@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import {usePathname} from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { profile } from '@/content/site'
@@ -137,6 +138,44 @@ const links=[
   {id:'github',label:'GitHub'},
   {id:'contact',label:'Contact'}
 ]
+// A viewport band replaces hover on touch screens. Observe each illustration
+// independently so a pair in a tablet row can light up together.
+export function ScrollInk(){
+  const path=usePathname()
+  useEffect(()=>{
+    const touch=matchMedia('(max-width:1024px), (hover:none), (pointer:coarse)')
+    const art=document.querySelectorAll('.print, .topic-art, .capability, .numbers>div, .story li, .story h2')
+    let observer:IntersectionObserver|undefined
+    let lastWidth=0
+    const clear=()=>{
+      observer?.disconnect()
+      art.forEach(el=>el.classList.remove('in-view'))
+    }
+    function observe(){
+      // The URL bar opening or closing on scroll shouldn't restart the animations.
+      if(observer && lastWidth===innerWidth && touch.matches)return
+      clear()
+      observer=undefined
+      if(!touch.matches)return
+      lastWidth=innerWidth
+      const inset=Math.round(innerHeight*.23)
+      observer=new IntersectionObserver(entries=>{
+        for(const entry of entries)entry.target.classList.toggle('in-view',entry.isIntersecting)
+      },{rootMargin:'-'+inset+'px 0px -'+Math.min(inset,144)+'px'})
+      art.forEach(el=>observer?.observe(el))
+    }
+    observe()
+    touch.addEventListener('change',observe)
+    window.addEventListener('resize',observe)
+    return ()=>{
+      clear()
+      touch.removeEventListener('change',observe)
+      window.removeEventListener('resize',observe)
+    }
+  },[path])
+  return null
+}
+
 export function Dock(){
   const [current,select]=useState('')
   useEffect(()=>{
@@ -148,8 +187,6 @@ export function Dock(){
     }
     // The client metrics start the experience block. The shortcut still opens the timeline.
     const sections=links.map(({id})=>({id,start:document.getElementById(id==='experience'?'upwork':id)}))
-    const cards=Array.from(document.querySelectorAll('.case'))
-    const touch=matchMedia('(hover:none)')
     // Section scrolling intentionally leaves the root's top padding in view.
     const topInset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0
     const update=()=>{
@@ -165,20 +202,12 @@ export function Dock(){
         active=github&&github.getBoundingClientRect().top>=0?'github':'contact'
       }
       select(hero.getBoundingClientRect().bottom>topInset+1?'':active)
-      let nearest:Element|undefined,dist=innerHeight*.31
-      if(touch.matches||(innerWidth<=700&&!hero.parentElement?.querySelector('.case:hover')))for(const c of cards){
-        const b=c.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-innerHeight*.5)
-        if(d<dist){nearest=c;dist=d}
-      }
-      cards.forEach(c=>c.classList.toggle('lit',c===nearest))
     }
     update()
     addEventListener('scroll',update,{passive:true})
     addEventListener('focusin',update)
-    for(const card of cards){card.addEventListener('mouseenter',update);card.addEventListener('mouseleave',update)}
     addEventListener('resize',update)
     return ()=>{
-      for(const card of cards){card.removeEventListener('mouseenter',update);card.removeEventListener('mouseleave',update)}
       removeEventListener('scroll',update);removeEventListener('resize',update)
       removeEventListener('focusin',update)
     }

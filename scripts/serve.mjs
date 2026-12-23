@@ -4,7 +4,7 @@ import {createReadStream,existsSync,statSync} from 'node:fs'
 import {resolve,join,extname,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
 const root=fileURLToPath(new URL('../out/',import.meta.url))
-const port=Number(process.env.PORT || 3000)
+const port=Number(process.env.PORT || 31741)
 if(!existsSync(join(root,'index.html'))) throw Error('Build first with npm run build')
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.txt':'text/plain; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.xml':'application/xml'}
 createServer((req,res)=>{

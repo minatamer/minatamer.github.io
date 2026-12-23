@@ -40,18 +40,26 @@ h1 svg{width:100%;height:5.55cqw}.role{margin:.45em 0 .3em;font-size:3.18cqw;let
 /* Match the desk controls’ crop (632 67 904 430) on the original 1536 × 1024 sheet. */
 .machine img{position:absolute;right:0;top:calc(-67 / 430 * 100%);width:calc(1536 / 904 * 100%);height:auto}
 [data-mode=dark] .desk:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 44% 55% at 55% 42%,#f4873820,transparent 100%);z-index:-1}
-[data-mode=dark] .crt:has(> .cairo){
-  box-shadow:0 0 0 clamp(1px,.18cqw,3px) var(--screen-ink),0 0 2cqw #ea79344a;
+.crt:has(> .cairo){
+  box-shadow:0 0 0 clamp(1px,.18cqw,3px) var(--screen-ink),0 0 2cqw var(--glow,transparent);
 }
+[data-mode=dark] .crt{--glow:#ea79344a}
 /* Trace the inner glass on the 904 × 430 desk, with the same perspective in every mode. */
 .crt{--screen-ink:#191713;inset:0 auto auto 0;width:22.3%;height:38.5%;left:43.6%;top:13.95%;transform:skewY(4.6deg) skewX(-4.6deg);border-radius:6%;background:var(--screen-ink);color:var(--accent)}
-.sunset,.moonlight{transition:transform .45s steps(10),opacity .22s}
-.moonlight{opacity:0;transform:translateY(20px)}
-[data-mode=dark] .sunset{transform:translateY(42px);opacity:0}
-[data-mode=dark] .moonlight{opacity:1;transform:translate(-4px,-1px)}
-/* Keep the Nile dark behind the sail and the game controls. */
-[data-mode=dark] .cairo{--sky:#fff8ec;--city:var(--screen-ink);--sunlit:currentColor;--shade:var(--screen-ink)}
-[data-mode=dark] .sky-stars{fill:var(--screen-ink)}
+.cairo{--ivory:#fff8ec;--dusk:.88s;color:#ff4e0b}
+/* Travel past the horizon for half a cycle. Reversing the theme mid-flight
+   reverses the same motion, with no timers or extra startup animation. */
+.cairo :is(.sunset,.moonlight){transition:transform var(--dusk) steps(42)}
+.moonlight,[data-mode=dark] .sunset{transform:translateY(84px)}
+[data-mode=dark] .moonlight{transform:translateY(0)}
+/* A scan across the 80-row screen keeps the ink colors solid at twilight. */
+.nightfall{
+  clip-path:polygon(0 0,100% 0,100% -30%,0 -30%);
+  transition:clip-path var(--dusk) steps(52);
+}
+[data-mode=dark] .nightfall{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.moon-glints{transition:fill var(--dusk) steps(5)}
+[data-mode=dark] .moon-glints{fill:var(--ivory)}
 .boat{animation:sailing 24s steps(52) infinite alternate}.water{animation:ripples 3.8s steps(5) infinite alternate}.sky-stars{animation:twinkle 5s ease-in-out infinite alternate}
 @keyframes sailing{from{transform:translateX(6px)}to{transform:translateX(-46px)}}@keyframes ripples{from{transform:translateX(-2px)}to{transform:translateX(3px)}}@keyframes twinkle{from{opacity:.3}to{opacity:1}}
 .section{border-top:var(--edge) solid}.title{gap:1.2em;justify-content:space-between;padding:1.4cqw 0 2.2cqw;flex-wrap:wrap}

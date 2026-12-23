@@ -102,7 +102,9 @@ test('Role, links, skills, deliverables and gallery survive every route',()=>{
     contains(html,'href="'+item.website+'"')
     assert.doesNotMatch(html,/github\.com\/minatamer\//)
     assert.ok(item.gallery.length && item.skills.length && item.deliverables.length)
-    for(const value of [item.role,item.description,...item.skills,...item.deliverables])contains(payload,value)
+    for(const value of [item.role,...item.skills,...item.deliverables])contains(payload,value)
+    const description=html.match(/<p class="project-description">(.*?)<\/p>/s)?.[1]
+    assert.equal(description?.replace(/<\/?span>/g,'').replaceAll('&amp;','&'),item.description)
     const lists=[...html.matchAll(/<ul [^>]*aria-labelledby="project-(stack|built|skills)"[^>]*>(.*?)<\/ul>/gs)]
     assert.deepEqual(lists.map(m=>m[1]),['stack','built','skills'],item.slug+' reading order')
     const values={stack:stacks[item.slug],built:item.deliverables,skills:item.skills}
@@ -111,7 +113,8 @@ test('Role, links, skills, deliverables and gallery survive every route',()=>{
       const rows=[...list.matchAll(/<li><svg [^>]*aria-hidden="true"[^>]*>.*?<\/svg><span>([^<]+)<\/span><\/li>/gs)]
       assert.deepEqual(rows.map(m=>m[1].replaceAll('&amp;','&')),values[section],item.slug+' '+section)
     }
-    contains(page,'<small>'+values.stack.join(' · ')+'</small>')
+    const summary=between('id="'+item.slug+'"','</a>').match(/<small>(.*?)<\/small>/s)?.[1]
+    assert.equal(summary?.replace(/<\/?(?:span|i)>/g,''),values.stack.join(' · '),item.slug+' summary stack')
     const frames=item.gallery.filter((_,n)=>item.slug!=='retrosum'||(n!==5&&n!==8))
     for(const frame of frames){
       contains(payload,frame.caption)
@@ -158,6 +161,12 @@ test('Only the eight landscape Retrosum pictures are displayed',()=>{
   const html=exported('retrosum')
   assert.doesNotMatch(html,/retrosum-06-|retrosum-09-/)
   assert.match(html,/retrosum-01-home.*Show Dashboard.*Show Ask Retro.*Show Settings/s)
+})
+test('The first render uses the same date range in both calendar labels',()=>{
+  const period=page.match(/class="calendar-nav".*?<span aria-live="polite">([^<]+)<\/span>/s)?.[1]
+  const range=page.match(/class="activity-info"><span>([^<]+)<\/span>/)?.[1]
+  assert.ok(range)
+  assert.equal(period,range)
 })
 test('Only live public repository data can reach the list',()=>{
   const github=between('id="github"','</main>')

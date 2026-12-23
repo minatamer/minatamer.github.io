@@ -35,7 +35,7 @@ npm ci
 npm run dev
 ```
 
-Open [127.0.0.1:3000](http://127.0.0.1:3000/). No API keys are required.
+Open [127.0.0.1:31741](http://127.0.0.1:31741/). Development and the exported preview share this default port. No API keys are required.
 
 ## Build and test
 

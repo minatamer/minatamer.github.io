@@ -7,20 +7,37 @@ import GameReplay from './GameReplay'
 import profilePhoto from '@/media/mina.jpg'
 import TypingGame from './TypingGame'
 
+// Both skies share the same horizon so the landmarks stay still at dusk.
+function Skyline({night=false}:{night?:boolean}){
+  const ink='var(--screen-ink)', ivory='var(--ivory)'
+  return <>
+    <path fill={ink} d="M-2 53 19 31 38 53zM19 53 43 23 66 53z"/>
+    <path fill="currentColor" d="M1 52 19 33 13 52z"/>
+    <path fill={night?'currentColor':ivory} d="M22 52 43 25 36 52z"/>
+    {night&&<path fill="currentColor" d="M19 33 27 42 19 36 17 36zM43 25 54 39 43 29 41 29z"/>}
+    <path fill={night?ivory:ink} d="M57 54v-6h4v-5h5v-5h3v10h5v-3h4l-2-20h8l-2 25h4v-7h5v5h9v6zM75 23v-4h10v4zM79 7h2v12h-2zM78 15h4v4h-4z"/>
+    <path fill={night?'currentColor':ivory} d="M78 28h2v2h-2zm2 5h2v2h-2zm-2 5h2v2h-2zm2 5h2v2h-2zM63 46h2v2h-2zm24 0h2v2h-2z"/>
+  </>
+}
+
 function Cairo(){
-  return <svg className="cairo" viewBox="0 0 100 80" shapeRendering="crispEdges" aria-hidden>
-    <rect y="-8" width="100" height="61" fill="var(--sky,var(--screen-ink))"/>
-    <path className="sunset" fill="currentColor" d="M5 50V30h2v-6h3v-4h4v-4h4v-2h6v-2h11v2h6v2h4v4h4v4h3v6h2v20z"/>
-    <path className="moonlight" fill="currentColor" d="M29 7h6v2h-4v3h-2v6h2v3h3v2h6v-2h3v3h-2v2h-3v2H28v-2h-4v-3h-2V12h2V9h5z"/>
-    <g className="sky-stars" fill="#fff6e6"><path d="M63 11h1v4h-1zM62 12h3v1h-3zM10 14h1v1h-1zM71 24h1v1h-1zM49 5h1v1h-1zM91 11h1v1h-1z"/></g>
-    <path fill="var(--screen-ink)" d="M0 53 20 32 37 53zm21 0 22-29 22 29z"/>
-    <path fill="var(--sunlit,#ffc17b)" d="M0 52 20 32 13 52zm22 0 21-28-7 28z"/>
-    <path fill="var(--shade,#f97734)" d="M43 25 64 52H49zM20 33l10 12-4 5z"/>
-    <path fill="var(--city,currentColor)" d="M54 54v-6h5v-4h4v-5h4v7h4v-5h5v9h2l-2-25h8l-2 25h4v-7h5v5h8v6zM75 23v-4h10v4zM79 7h2v12h-2zM78 15h4v4h-4zM1 53h51v1H1z"/>
-    <path fill="var(--sky,var(--screen-ink))" d="M78 28h2v2h-2zm2 5h2v2h-2zm-2 5h2v2h-2zm2 5h2v2h-2zM64 43h2v1h-2zm8 0h2v2h-2zm16 3h1v2h-1z"/>
-    <g fill="currentColor"><path d="M4 58h18v1H4zm10 4h24v1H14zm18-5h15v1H32zm42 2h19v1H74zm1 7h12v1H75z"/>
-    <path className="water" d="M11 60h12v1H11zm14 0h17v1H25zm3 5h19v2H28zm-6 3h14v1H22zm6 3h12v1H28zm8 3h5v1h-5zM81 63h13v1H81zm-5 8h6v1h-6z"/></g>
-    <g className="boat" fill="#fff6e4" stroke="var(--screen-ink)" strokeWidth=".9"><path d="M64 43v21H52zM66 49v15h7zM50 65h26l-4 3H53z"/><path stroke="none" d="M55 70h14v1H55zm6 3h5v1h-5z"/></g>
+  return <svg className="cairo" viewBox="0 0 100 80" preserveAspectRatio="none" shapeRendering="crispEdges" aria-hidden>
+    <rect width="100" height="54" fill="var(--ivory)"/>
+    <path className="sunset" fill="currentColor" d="M5 53V29h2v-6h3v-4h4v-4h5v-2h5v-2h11v2h6v2h4v4h4v4h3v6h2v11h-2v6h-3v4h-4v3z"/>
+    <Skyline/>
+    <g className="nightfall">
+      <rect width="100" height="54" fill="var(--screen-ink)"/>
+      <path className="moonlight" fill="var(--ivory)" d="M22 7h6v2h-4v3h-2v6h2v3h3v2h6v-2h3v3h-2v2h-3v2H21v-2h-4v-3h-2V12h2V9h5z"/>
+      <path className="sky-stars" fill="var(--ivory)" d="M60 9h1v4h-1zM59 10h3v1h-3zM47 16h2v2h-2zM65 26h2v2h-2z"/>
+      <Skyline night/>
+    </g>
+    <rect y="53" width="100" height="27" fill="var(--screen-ink)"/>
+    <g fill="currentColor">
+      <path d="M4 58h18v1H4zm11 5h19v2H15zm15-6h12v1H30zm44 2h19v1H74zm1 7h12v1H75z"/>
+      <path className="water" d="M11 60h12v1H11zm14 0h15v1H25zm-3 8h14v1H22zm6 3h12v1H28zm8 3h5v1h-5z"/>
+      <path className="water moon-glints" d="M81 63h13v1H81zm-5 8h6v1h-6z"/>
+    </g>
+    <g className="boat" fill="var(--ivory)" stroke="var(--screen-ink)" strokeWidth=".9"><path d="M64 43v21H52zM66 49v15h7zM50 65h26l-4 3H53z"/><path stroke="none" d="M55 70h14v1H55zm6 3h5v1h-5z"/></g>
   </svg>
 }
 

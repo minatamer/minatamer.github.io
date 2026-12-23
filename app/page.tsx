@@ -25,12 +25,14 @@ export default function Home(){
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="title worktitle"><h2 id="work-title">Projects</h2><small>({String(projects.length).padStart(2,'0')})</small></div>
       <div className="grid">{projects.map((p,i)=><a key={p.slug} className="case animate" id={p.slug} href={'/work/'+p.slug+'/'}>
-        <Print index={i}/><div className="tag"><h3>{p.name} <Arrow/></h3><p>{p.summary}</p><small>{stacks[p.slug].join(' · ')}</small></div>
+        <Print index={i}/><div className="tag"><h3>{p.name} <Arrow/></h3><p>{p.summary}</p>
+          <small>{stacks[p.slug].map((tool,n)=><span key={tool}>{n>0&&<i> · </i>}{tool}</span>)}</small>
+        </div>
       </a>)}</div>
     </section>
     <section id="upwork" className="section">
       <div className="title"><h2><Logo name="Upwork"/> Work on Upwork</h2>
-        <a className="ext" href={profile.upwork} {...outbound}>Upwork profile <Arrow/></a></div>
+        <a className="ext" aria-label="Upwork profile" href={profile.upwork} {...outbound}><span><span className="profile-owner">Upwork </span>profile</span><Arrow/></a></div>
       <p className="lead">Since October 2025, I’ve worked with international clients on SaaS products, mobile apps and e-commerce sites, from the first demo through deployment and handoff.</p>
       <UpworkStats/>
     </section>
