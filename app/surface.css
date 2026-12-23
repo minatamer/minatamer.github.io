@@ -1,0 +1,81 @@
+/* A fine grain follows the paper through the long sections. The engraved
+   lines sit on the opening screen only, with a clear field behind the bio. */
+@media screen and (forced-colors:none){
+  :root{
+    --grain:.035;
+    --sidelight:rgb(119 145 170 / .10);
+    --rimlight:rgb(206 155 113 / .10);
+    --warm-light:rgb(187 127 85 / .28);
+    --cool-light:rgb(108 141 175 / .13);
+    --thread:246 211 174;
+    --weave:.36;
+    --shimmer:rgb(180 206 233 / .23);
+  }
+  :root[data-theme=light]{
+    --grain:.042;
+    --sidelight:rgb(255 255 255 / .77);
+    --rimlight:rgb(167 131 93 / .12);
+    --warm-light:rgb(190 133 74 / .29);
+    --cool-light:rgb(154 161 167 / .17);
+    --thread:132 84 44;
+    --weave:.38;
+    --shimmer:rgb(110 100 95 / .25);
+  }
+  .intro,.focus-row,.github,.resume>section{border-color:var(--hairline)}
+  body{
+    isolation:isolate;position:relative;
+    background-image:
+      radial-gradient(ellipse 77% 49% at 6% 50%,var(--sidelight),transparent),
+      radial-gradient(ellipse 57% 47% at 98% 50%,var(--rimlight),transparent);
+    background-size:100% 1640px;
+    background-position:50% -590px,50% 40px;
+    background-repeat:repeat-y;
+  }
+  body::before,body::after,main.wrap::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  }
+  body::before,main.wrap::before{height:100vh;height:100dvh}
+  body::before{
+    background:
+      radial-gradient(ellipse 42% 54% at 92% 21%,var(--warm-light),transparent),
+      radial-gradient(ellipse 37% 38% at 69% 67%,var(--cool-light),transparent),
+      radial-gradient(ellipse 32% 44% at 10% 20%,var(--rimlight),transparent);
+    mask-image:linear-gradient(#000 80%,transparent);
+  }
+  body::after{
+    background:url('/marks/grain.svg') repeat;
+    opacity:var(--grain);
+  }
+  /* Keep the right edge anchored. A quarter-cycle offset between the two
+     motions lets the curves change direction without coming to a stop. */
+  @keyframes contour-sweep{
+    from{transform:scaleX(1) skewY(0deg)}
+    to{transform:scaleX(1.055) skewY(.75deg)}
+  }
+  @keyframes contour-lift{
+    from{translate:0 0}
+    to{translate:0 var(--lift)}
+  }
+  main.wrap::before{
+    --lift:-3.2%;
+    transform-origin:right top;
+    animation:contour-sweep 10s ease-in-out infinite alternate,
+              contour-lift 10s ease-in-out -5s infinite alternate;
+    background:
+      radial-gradient(ellipse 48% 43% at 81% 10%,rgb(var(--thread) / var(--weave)),transparent),
+      radial-gradient(ellipse 36% 40% at 102% 55%,rgb(var(--thread) / calc(var(--weave) * .74)),transparent),
+      radial-gradient(ellipse 43% 20% at 68% 73%,var(--shimmer),transparent);
+    mask:url('/marks/contours.svg') center / 100% 100% no-repeat;
+  }
+  @media(max-width:960px),(max-height:500px){
+    main.wrap::before{
+      --lift:-2.2%;
+      height:min(900px,100dvh);
+      background:
+        radial-gradient(ellipse 77% 47% at 92% 15%,rgb(var(--thread) / var(--weave)),transparent),
+        radial-gradient(ellipse 43% 30% at 104% 60%,var(--shimmer),transparent);
+      mask-size:max(100%,840px) 100%;
+      mask-position:73% top;
+    }
+  }
+}

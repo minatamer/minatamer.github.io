@@ -1,0 +1,790 @@
+[
+  {
+    "slug": "choreograph",
+    "name": "Choreograph",
+    "sourceTitle": "AI Booking Assistant with MCP, RAG & HubSpot | Choreograph",
+    "summary": "AI front desk and booking assistant",
+    "thumbnail": "media/choreograph.webp",
+    "role": "Full-Stack Developer & AI Integration Engineer",
+    "description": "I designed and built Choreograph, an AI front desk for service businesses. It answers from business documents with clickable citations, calculates quotes, and books, reschedules or cancels appointments. I built and deployed an OAuth-secured MCP connector so Codex can find openings and book with permission. Agent bookings appear in the same customer workspace and staff calendar. The demo includes optional HubSpot CRM sync and runs on Google Cloud Run with Next.js, FastAPI, OpenAI, and LlamaIndex.",
+    "skills": [
+      "AI Chatbot",
+      "Retrieval Augmented Generation",
+      "API Integration",
+      "Full-Stack Development",
+      "Python"
+    ],
+    "deliverables": [
+      "Answers with links to the original service guides",
+      "Quotes and scheduling shared by chat and the business dashboard",
+      "MCP tools for booking and optional HubSpot sync"
+    ],
+    "website": "https://trychoreograph.com/",
+    "source": "https://github.com/minatamer/Choreograph",
+    "gallery": [
+      {
+        "src": "media/choreograph-01-home.png",
+        "label": "Overview",
+        "zoomInset": 0.27,
+        "alt": "Choreograph’s home page with chat messages, calendar entries and a Try demo button.",
+        "caption": "Choreograph brings customer questions, quotes and bookings into one conversation.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-02-rescheduling.png",
+        "label": "Rescheduling",
+        "alt": "A chat beside a weekly calendar shows a cleaning appointment moving from Saturday to Monday.",
+        "caption": "When the customer moves a booking to Monday, Saturday’s slot opens up again.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-03-hubspot.png",
+        "label": "HubSpot",
+        "alt": "Juniper Cleaning offers two ways to start the demo, with or without HubSpot.",
+        "caption": "Businesses can send approved bookings to HubSpot or keep them in Choreograph.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-04-front-desk.png",
+        "label": "Front desk",
+        "zoomInset": 0.09,
+        "alt": "Juniper’s assistant offers suggested questions, cleaning options and a message field.",
+        "caption": "Customers can ask about a policy, choose a service or go straight to available times.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-05-citations.png",
+        "label": "Citations",
+        "zoomInset": 0.075,
+        "alt": "An answer about cleaning supplies includes links to pages in the Preparation Guide and Service Guide.",
+        "caption": "The assistant links each answer to the business documents it used.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-06-source.png",
+        "label": "Source text",
+        "zoomInset": 0.2,
+        "alt": "Page two of the Service Guide with the supplies and equipment passage highlighted.",
+        "caption": "Opening a citation highlights the exact passage behind the answer.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-07-quote.png",
+        "label": "Quote",
+        "zoomInset": 0.07,
+        "alt": "A request for a regular two-bedroom clean produces an $80 quote for two hours.",
+        "caption": "The customer sees the price and duration before choosing a time.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-08-availability.png",
+        "label": "Availability",
+        "zoomInset": 0.06,
+        "alt": "A week of dates with Thursday the 29th selected and two-hour time slots underneath.",
+        "caption": "The picker separates open dates, fully booked days and days the business is closed.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-09-review.png",
+        "label": "Review",
+        "zoomInset": 0.06,
+        "alt": "The 9 AM slot is selected above a booking review with an $80 quote and a checked confirmation box.",
+        "caption": "The customer reviews the service, price and time before booking.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-10-confirmation.png",
+        "label": "Confirmation",
+        "zoomInset": 0.06,
+        "alt": "A confirmed cleaning appointment on October 29 from 9 to 11 AM with options to reschedule or cancel.",
+        "caption": "The confirmation shows who will visit and lets the customer change or cancel the booking.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-11-dashboard.png",
+        "label": "Dashboard",
+        "zoomInset": 0.185,
+        "alt": "Juniper’s business dashboard shows one confirmed booking, $80 in booked value and the day’s agenda.",
+        "caption": "Staff can see confirmed appointments and requests that still need their approval.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-12-workload.png",
+        "label": "Workload",
+        "zoomInset": 0.185,
+        "alt": "A line chart shows 34 staff hours across the week next to a breakdown of nine appointments by service.",
+        "caption": "The weekly overview shows how work is distributed across days, services and staff.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-13-calendar.png",
+        "label": "Staff calendar",
+        "zoomInset": 0.185,
+        "alt": "The weekly staff calendar shows completed, scheduled and cancelled appointments for Ada and Noah.",
+        "caption": "The customer’s Thursday morning booking appears on Ada’s calendar.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/choreograph-14-documents.png",
+        "label": "Documents",
+        "zoomInset": 0.185,
+        "alt": "Six business documents with previews and controls to read or replace each one.",
+        "caption": "Staff can update the guides the assistant uses to answer customer questions.",
+        "kind": "screenshot"
+      }
+    ],
+    "editorial": {
+      "status": "owner-supplied",
+      "roleAndCopyConfirmed": true,
+      "mediaNote": "Fourteen Choreograph screenshots supplied by Mina in this order. The 4:3 cover is unchanged."
+    }
+  },
+  {
+    "slug": "retrosum",
+    "name": "Retrosum",
+    "sourceTitle": "AI Financial Dashboard & PDF Data Extraction | Retrosum",
+    "summary": "Financial dashboards from PDFs",
+    "thumbnail": "media/retrosum.webp",
+    "role": "Full-Stack Developer & UI/UX Designer",
+    "description": "I designed and built Retrosum, an AI finance demo that turns invoices, receipts and payment PDFs into an interactive dashboard. Users can trace figures to original documents, review uncertain results and manage records. Retro, the OpenAI assistant, explains their numbers and prepares record or dashboard changes for review, confirmation and Undo. I built the PDF processing, financial calculations and full app with Next.js, TypeScript, Express and OpenAI, and deployed it on Google Cloud Run with a private backend.",
+    "skills": [
+      "Next.js",
+      "TypeScript",
+      "OpenAI API",
+      "Node.js",
+      "Google Cloud Platform"
+    ],
+    "deliverables": [
+      "PDF extraction and record review",
+      "Income, expense and cash flow dashboards",
+      "Source links and reviewable corrections"
+    ],
+    "website": "https://retrosum.com/",
+    "source": "https://github.com/minatamer/Retrosum",
+    "gallery": [
+      {
+        "src": "media/retrosum-01-home.png",
+        "label": "Overview",
+        "alt": "Retrosum’s landing page offers a demo or a workspace for the visitor’s own documents.",
+        "caption": "Retrosum turns invoices, bills and receipts into a financial dashboard.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-02-start.png",
+        "label": "Get started",
+        "zoomInset": 0.16,
+        "alt": "Two options offer a PDF upload or a sample business called Harbor Studio.",
+        "caption": "Visitors can try the full workflow with ten sample PDFs before using their own files.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-03-selection.png",
+        "label": "Choose PDFs",
+        "zoomInset": 0.04,
+        "alt": "Ten Harbor Studio documents are selected, with previews of an invoice, a supplier bill and a rent receipt.",
+        "caption": "Users can inspect each PDF and decide which documents Retrosum should process.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-04-processing.png",
+        "label": "Processing",
+        "zoomInset": 0.31,
+        "alt": "The extraction screen shows the current filename and five of ten documents complete.",
+        "caption": "Progress updates as each file finishes, with an option to cancel processing.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-05-dashboard.png",
+        "label": "Dashboard",
+        "zoomInset": 0.23,
+        "alt": "Harbor Studio’s dashboard shows invoiced income, documented costs, a profit preview and a margin preview.",
+        "caption": "The dashboard summarizes the selected period using figures from the uploaded documents.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-06-charts.png",
+        "label": "Charts",
+        "zoomInset": 0.16,
+        "crop": {
+          "x": 113,
+          "y": 417,
+          "width": 1152,
+          "height": 648
+        },
+        "alt": "An income and costs line chart sits beside a chart of spending by category.",
+        "caption": "Users can compare monthly trends, break down expenses and check the sources behind each chart.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-07-assistant.png",
+        "label": "Ask Retro",
+        "zoomInset": 0.27,
+        "alt": "Retro explains the current period in a chat panel over the dashboard, with follow-up questions about profit and cash.",
+        "caption": "Retro explains which records count toward the totals and which are still awaiting review.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-08-documents.png",
+        "label": "Documents",
+        "zoomInset": 0.23,
+        "alt": "A list of invoices, receipts and bills with options to open the PDF or review its figures.",
+        "caption": "Each document stays linked to its extracted figures so users can check them side by side.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-09-records.png",
+        "label": "Records",
+        "zoomInset": 0.22,
+        "crop": {
+          "x": 24,
+          "y": 292,
+          "width": 1216,
+          "height": 684
+        },
+        "alt": "September totals above a Cedar Works invoice with an edit button and a link to the source PDF.",
+        "caption": "Users can filter records by date, trace an invoice to its original page and undo a change.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retrosum-10-settings.png",
+        "label": "Settings",
+        "zoomInset": 0.13,
+        "alt": "Workspace settings show the Harbor Studio display name and US dollar currency.",
+        "caption": "Each workspace has its own display name and dashboard currency.",
+        "kind": "screenshot"
+      }
+    ],
+    "editorial": {
+      "status": "owner-supplied",
+      "roleAndCopyConfirmed": true,
+      "mediaNote": "Ten screenshots from Mina. Show the two long pages as landscape detail views of the charts and the first invoice."
+    }
+  },
+  {
+    "slug": "bagged",
+    "name": "Bagged",
+    "sourceTitle": "AI-Assisted WordPress & Elementor Website Builder | Bagged",
+    "summary": "WordPress builder for food businesses",
+    "thumbnail": "media/bagged.webp",
+    "role": "Product Designer & Full-Stack Developer",
+    "description": "I designed and built Bagged, an AI-assisted WordPress website builder for food and beverage businesses. Users can customize a complete Bakery site visually in Elementor or build from Scratch in the native WordPress block editor. An OpenAI LLM powers the hosted assistant, turning plain-language requests into edits users can review before applying. The workspace also includes responsive previews, browser-local saves, undo, and PDF and editable WordPress exports.",
+    "skills": [
+      "WordPress",
+      "Elementor",
+      "OpenAI API",
+      "Web Development",
+      "UX & UI Design"
+    ],
+    "deliverables": [
+      "Menu editor and WordPress page layouts",
+      "Responsive customer preview and guided editing",
+      "Editable site export and PDF presentation"
+    ],
+    "website": "https://trybagged.com/",
+    "source": "https://github.com/minatamer/Bagged",
+    "gallery": [
+      {
+        "src": "media/bagged-01-home.png",
+        "label": "Overview",
+        "alt": "Bagged’s homepage shows a bread photo inside the Elementor image editor.",
+        "caption": "Bagged lets food and drink businesses build a WordPress site in the browser.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-02-design.png",
+        "label": "Design",
+        "zoomInset": 0.43,
+        "alt": "Desktop and phone previews of the same bakery homepage both show focaccia.",
+        "caption": "Switching the bread photo updates both previews so the owner can compare how each layout crops it.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-03-workspace.png",
+        "label": "Workspace",
+        "zoomInset": 0.03,
+        "alt": "The business workspace offers a sample Bakery site and a blank WordPress site.",
+        "caption": "Owners can customize the sample bakery or start with a blank site.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-04-blank.png",
+        "label": "Blank site",
+        "zoomInset": 0.2,
+        "alt": "An empty homepage sits beside controls for the business name, logo and page templates.",
+        "caption": "The blank site guides the owner through adding a first page and setting it as the homepage.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-05-editor.png",
+        "label": "Block editor",
+        "zoomInset": 0.23,
+        "alt": "The WordPress block editor shows a saved draft for a Saturday Tasting Table event.",
+        "caption": "The owner drafts an event page with the menu, hours and seating details in WordPress.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-06-draft.png",
+        "label": "Draft",
+        "zoomInset": 0.21,
+        "alt": "A preview of the tasting event shows the site’s typography, menu and Saturday hours.",
+        "caption": "The draft preview shows how guests will see the event before the owner publishes it.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-07-bakery.png",
+        "label": "Bakery",
+        "zoomInset": 0.2,
+        "alt": "The sample bakery homepage pairs a red headline panel with a photo of sourdough.",
+        "caption": "The sample site starts with a split layout and links to the menu, specials and visiting information.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-08-elementor.png",
+        "label": "Elementor",
+        "zoomInset": 0.18,
+        "alt": "Elementor’s heading field and live preview both read “Good bread. Better mornings.”",
+        "caption": "Editing the headline in Elementor updates the bakery homepage as the owner types.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-09-assistant.png",
+        "label": "Ask Bagged",
+        "zoomInset": 0.48,
+        "alt": "Ask Bagged shows the old and new layouts side by side, with confirmation and an undo button.",
+        "caption": "The owner asks for a full-screen photo, keeping the new headline. Bagged shows what changed and offers Undo.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/bagged-10-result.png",
+        "label": "Final site",
+        "zoomInset": 0.2,
+        "alt": "The updated bakery homepage places the new headline over a full-width sourdough photo.",
+        "caption": "The final preview keeps the same headline and photo together in a full-screen layout.",
+        "kind": "screenshot"
+      }
+    ],
+    "editorial": {
+      "status": "owner-supplied",
+      "roleAndCopyConfirmed": true,
+      "mediaNote": "Ten original screenshots from Mina, from the WordPress demo through the updated Bakery homepage."
+    }
+  },
+  {
+    "slug": "roomedy",
+    "name": "Roomedy",
+    "sourceTitle": "Interactive 2D/3D Room Planner with AI | Roomedy",
+    "summary": "Interactive 2D and 3D room planner",
+    "thumbnail": "media/roomedy.webp",
+    "role": "Full-Stack Developer | AI Integration & 3D Web Development",
+    "description": "I designed and built Roomedy, an AI room planner that turns photos into an editable 2D/3D planning draft. Users can rearrange furniture, change finishes and preview Medy’s suggestions before applying or undoing changes. They can also compare furniture and material listings, review estimated costs and export a visual PDF with their design and selected products. I built the frontend, backend and OpenAI integrations with Next.js, TypeScript, Three.js and Express, and deployed it on Google Cloud.",
+    "skills": [
+      "Three.js",
+      "TypeScript",
+      "Full-Stack Development",
+      "AI Model Integration",
+      "Next.js"
+    ],
+    "deliverables": [
+      "Editable floor plan and 3D room views",
+      "Preview and undo for suggested edits",
+      "Furniture estimate and PDF export"
+    ],
+    "website": "https://tryroomedy.com/",
+    "source": "https://github.com/minatamer/Roomedy",
+    "gallery": [
+      {
+        "src": "media/roomedy-01-home.png",
+        "label": "Overview",
+        "zoomInset": 0.03,
+        "alt": "Roomedy’s homepage shows a cutaway bedroom with a bed, desk, chair and shelves.",
+        "caption": "Roomedy turns room photos into an editable floor plan and a 3D model.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-02-start.png",
+        "label": "Start",
+        "zoomInset": 0.03,
+        "alt": "A floor plan and a bedroom photo illustrate the two ways to start a project.",
+        "caption": "Start with a manual layout or upload photos of an existing room.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-03-guide.png",
+        "label": "Photo guide",
+        "zoomInset": 0.04,
+        "alt": "Diagrams show where to stand, alongside sample bedroom photos taken from opposite corners.",
+        "caption": "The photo guide shows how to capture the room from different angles.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-04-photos.png",
+        "label": "Photos",
+        "zoomInset": 0.04,
+        "alt": "Selected bedroom photos appear in a row with individual remove buttons.",
+        "caption": "Review the selected photos and remove any you don’t want to use.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-05-analysis.png",
+        "label": "Analysis",
+        "zoomInset": 0.31,
+        "alt": "Four bedroom photos sit below a progress message about finding the room and furniture.",
+        "caption": "Roomedy identifies the room and furniture while keeping the source photos in view.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-06-tour.png",
+        "label": "Tour",
+        "zoomInset": 0.34,
+        "alt": "A welcome dialog over the 3D editor offers a guided tour or the option to skip it.",
+        "caption": "An optional tour introduces the editing tools and Medy, the design assistant.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-07-model.png",
+        "label": "3D room",
+        "zoomInset": 0.23,
+        "alt": "A 3D bedroom draft contains a bed and a small cabinet, with Medy open on the right.",
+        "caption": "The first 3D draft shows where Roomedy placed the bed and bedside cabinet.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-08-plan.png",
+        "label": "Floor plan",
+        "zoomInset": 0.2,
+        "alt": "A 2D plan labels the bed and cabinet and marks both room dimensions as estimates.",
+        "caption": "The same room in plan view shows an estimated footprint of 4.2 × 4.8 metres.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-09-cabinet.png",
+        "label": "Cabinet",
+        "zoomInset": 0.4,
+        "alt": "A walnut bedside cabinet has its door open in the 3D scene. The furniture panel shows its finish.",
+        "caption": "Change the cabinet finish and open the door to check how much space it needs.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-10-finishes.png",
+        "label": "Finishes",
+        "zoomInset": 0.5,
+        "alt": "Medy proposes oak flooring and clay walls beside the floor plan, with Apply and Cancel controls.",
+        "caption": "Review Medy’s suggested finishes before deciding whether to apply them.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-11-preview.png",
+        "label": "3D preview",
+        "zoomInset": 0.19,
+        "alt": "The bedroom now has clay-colored walls, a light wood floor and a dark bedside cabinet.",
+        "caption": "Check the new colors against the furniture in 3D. Undo restores the previous finishes.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-12-catalog.png",
+        "label": "Furniture",
+        "zoomInset": 0.5,
+        "alt": "A furniture panel beside the floor plan lists a bed, desk, chair and wardrobe with dimensions.",
+        "caption": "Compare furniture sizes, then drag a piece onto the floor plan.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-13-desk.png",
+        "label": "Desk",
+        "zoomInset": 0.37,
+        "alt": "An oak desk is selected in the 3D bedroom, with size and finish controls on the right.",
+        "caption": "Adjust the desk’s size, finish and position in the 3D view.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/roomedy-14-layout.png",
+        "label": "New layout",
+        "zoomInset": 0.25,
+        "alt": "Dashed outlines mark earlier furniture positions while Medy lists proposed changes to the bed, cabinet and desk.",
+        "caption": "Compare Medy’s proposed layout with the original positions before accepting or canceling the changes.",
+        "kind": "screenshot"
+      }
+    ],
+    "editorial": {
+      "status": "owner-supplied",
+      "roleAndCopyConfirmed": true,
+      "mediaNote": "Fourteen original screenshots from Mina, from photo selection to reviewing Medy’s proposed furniture layout."
+    }
+  },
+  {
+    "slug": "screenpilot",
+    "name": "ScreenPilot",
+    "sourceTitle": "AI Voice Interviews & CV Screening | ScreenPilot",
+    "summary": "Voice interviews and CV screening",
+    "thumbnail": "media/screenpilot.webp",
+    "role": "Full-Stack Software Engineer: Product Design, AI Integration & Cloud Deployment",
+    "description": "I designed and built ScreenPilot, an AI first-round interview demo. Candidates can upload a CV or start without one, then speak with Pilot in an adaptive voice interview with live captions. It produces structured notes linked to CV or transcript evidence for human review. I built the responsive Next.js/TypeScript frontend, Express API, OpenAI workflows and ElevenLabs/WebRTC voice integration, and deployed it on Google Cloud Run with a stateless private backend.",
+    "skills": [
+      "Full-Stack Development",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "AI Model Integration"
+    ],
+    "deliverables": [
+      "Optional CV intake and microphone setup",
+      "Adaptive voice interview with captions",
+      "Recruiter summary linked to interview evidence"
+    ],
+    "website": "https://tryscreenpilot.com/",
+    "source": "https://github.com/minatamer/ScreenPilot",
+    "gallery": [
+      {
+        "src": "media/screenpilot-overview.png",
+        "alt": "ScreenPilot landing page with a demo button and four steps from voice interview to human review.",
+        "caption": "ScreenPilot runs the first interview and takes notes. A recruiter makes the hiring decision.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/screenpilot-interview-plan.png",
+        "zoomInset": 0.16,
+        "alt": "CV excerpts beside an interview plan with a suggested backend developer role.",
+        "caption": "The plan separates standard questions from details the candidate can confirm or correct.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/screenpilot-live-interview.png",
+        "zoomInset": 0.16,
+        "alt": "Live transcript beside candidate notes marked confirmed, corrected or unplanned.",
+        "caption": "As the candidate speaks, Pilot updates the notes and tracks which topics the interview has covered.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/screenpilot-evidence-map.png",
+        "zoomInset": 0.16,
+        "alt": "A conversation summary connected to evidence about experience, availability and follow-up questions.",
+        "caption": "The evidence map highlights a question about onboarding that a recruiter still needs to answer.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/screenpilot-review-notes.png",
+        "zoomInset": 0.16,
+        "alt": "Interview review with confirmed facts, transcript references, clarifications and limitations.",
+        "caption": "Recruiters can trace each fact back to the conversation and see where the evidence is incomplete.",
+        "kind": "screenshot"
+      }
+    ],
+    "editorial": {
+      "status": "media-review",
+      "roleAndCopyConfirmed": true,
+      "nextCapture": "Five owner-supplied demo screenshots. Retain the synthetic candidate example for public review."
+    }
+  },
+  {
+    "slug": "clipbuilder",
+    "name": "ClipBuilder",
+    "sourceTitle": "Long Videos to Short Clips with AI | ClipBuilder",
+    "summary": "Long videos to short vertical clips",
+    "thumbnail": "media/clipbuilder.webp",
+    "role": "Full-Stack Developer & AI Integration Engineer",
+    "description": "I designed and built ClipBuilder, an AI video editing demo that turns long conversations into short vertical clips. Google Gemini transcribes the source and suggests moments linked to transcript timestamps. Users can choose AI-suggested or manual ranges, adjust captions, framing and contextual visuals, then export an MP4. I built the Next.js/TypeScript frontend, Express API and Remotion/FFmpeg rendering, with Google Cloud Run hosting, temporary media storage and cleanup.",
+    "skills": [
+      "Full-Stack Development",
+      "Next.js",
+      "TypeScript",
+      "API Integration",
+      "Google Cloud Platform"
+    ],
+    "deliverables": [
+      "Manual time ranges and suggested moments",
+      "Speaker framing, caption styling and image layers",
+      "Shared composition for preview and export"
+    ],
+    "website": "https://tryclipbuilder.com/",
+    "source": "https://github.com/minatamer/ClipBuilder",
+    "gallery": [
+      {
+        "src": "media/clipbuilder-01-home.png",
+        "label": "Overview",
+        "zoomInset": 0.04,
+        "alt": "ClipBuilder’s homepage pairs a short introduction with an illustrated podcast host.",
+        "caption": "ClipBuilder finds moments in long conversations that can stand alone as short vertical clips.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-02-upload.png",
+        "label": "Upload",
+        "zoomInset": 0.11,
+        "alt": "A drop zone and file picker accept an MP4 from the user’s computer.",
+        "caption": "Drop in an MP4 or choose a file to start a temporary editing session.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-03-analysis.png",
+        "label": "Analysis",
+        "zoomInset": 0.48,
+        "alt": "A two-speaker video sits beside a progress panel showing transcription and speaker separation.",
+        "caption": "Follow the analysis as ClipBuilder extracts audio, transcribes speech and separates speakers.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-04-planning.png",
+        "label": "Edit plan",
+        "zoomInset": 0.36,
+        "alt": "A checklist shows completed processing times and the next steps for the selected clip.",
+        "caption": "ClipBuilder samples video frames and plans the edit before preparing a preview.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-05-moments.png",
+        "label": "Moments",
+        "zoomInset": 0.47,
+        "alt": "Three suggested clips appear beside the source video, each with a title, timestamps and duration.",
+        "caption": "Jump to each suggestion in the original recording, adjust its timing or remove it.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-06-timeline.png",
+        "label": "Timeline",
+        "zoomInset": 0.38,
+        "alt": "A vertical video preview sits beside a timeline with separate tracks for text, captions, media, camera effects and audio.",
+        "caption": "The timeline shows how captions, visuals and camera moves line up with the original audio.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-07-captions.png",
+        "label": "Captions",
+        "zoomInset": 0.38,
+        "alt": "A caption is selected in the video preview alongside a timed word list, style presets and typography controls.",
+        "caption": "Choose a caption style, then fine-tune its font, outline and position against the video.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-08-filters.png",
+        "label": "Filters",
+        "zoomInset": 0.47,
+        "alt": "The Vivid filter is selected at full strength for a four-second range.",
+        "caption": "Preview different looks and set exactly when a filter starts and ends.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-09-zoom.png",
+        "label": "Zoom",
+        "zoomInset": 0.39,
+        "alt": "The camera panel shows a vertical crop around one speaker and controls for the zoom target and timing.",
+        "caption": "Frame one speaker and preview how quickly the camera zooms in.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/clipbuilder-10-framing.png",
+        "label": "Framing",
+        "zoomInset": 0.07,
+        "alt": "A square video window sits inside the vertical canvas, with a title above and a caption over the speaker.",
+        "caption": "Move the square video up or down within the vertical frame to leave space for the title.",
+        "kind": "screenshot"
+      }
+    ],
+    "editorial": {
+      "status": "owner-supplied",
+      "roleAndCopyConfirmed": true,
+      "mediaNote": "Ten original screenshots from Mina. Keep the final square video preview within its complete editor screenshot."
+    }
+  },
+  {
+    "slug": "retailor",
+    "name": "Retailor",
+    "sourceTitle": "AI E-commerce Store Builder: Photos to Products | Retailor",
+    "summary": "Online stores from product photos",
+    "thumbnail": "media/retailor.webp",
+    "role": "Full-Stack Developer & AI Integration Engineer",
+    "description": "I designed and built Retailor, an AI e-commerce demo that turns clothing photos into editable product drafts and a customizable storefront. Tailor, the OpenAI assistant, helps users style their store, find products and understand business data. Stripe test-mode checkout creates demo orders that update stock and a connected owner dashboard for orders, returns, expenses and sales analytics. Built end to end with Next.js, TypeScript and Express, and deployed on Google Cloud Run with a private backend.",
+    "skills": [
+      "Full-Stack Development",
+      "Next.js",
+      "TypeScript",
+      "OpenAI API",
+      "Google Cloud Platform"
+    ],
+    "deliverables": [
+      "Photo-to-catalogue workflow with review",
+      "Custom storefront, cart and demo checkout",
+      "Order history, stock tracking and sales dashboard"
+    ],
+    "website": "https://tryretailor.com/",
+    "source": "https://github.com/minatamer/Retailor",
+    "gallery": [
+      {
+        "src": "media/retailor-01-home.png",
+        "label": "Overview",
+        "zoomInset": 0.2,
+        "alt": "Retailor’s homepage shows a demo store button surrounded by photos of clothing.",
+        "caption": "Retailor turns clothing photos into a storefront and a dashboard for the owner.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-02-review.png",
+        "label": "Drafts",
+        "zoomInset": 0.025,
+        "alt": "The review step shows 15 draft garments, including two pairs of jeans and a black hoodie.",
+        "caption": "The owner can group photos of the same garment and edit its details before building the store.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-03-personalize.png",
+        "label": "Design",
+        "zoomInset": 0.42,
+        "alt": "Tailor shows the navy and lime palette next to a preview of the FORME storefront.",
+        "caption": "The owner can preview a layout, typeface and color palette with the store’s own products.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-04-storefront.png",
+        "label": "Storefront",
+        "zoomInset": 0.025,
+        "alt": "The FORME homepage features blue jeans beside an ivory shirt and a burgundy dress.",
+        "caption": "The finished storefront leads shoppers from three featured pieces to the full collection.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-05-search.png",
+        "label": "Tailor",
+        "zoomInset": 0.49,
+        "alt": "A shopper asks Tailor for jeans. Two results appear beside the filtered denim collection.",
+        "caption": "Tailor narrows the collection to in-stock jeans and shows the price and availability of each pair.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-06-product.png",
+        "label": "Product",
+        "zoomInset": 0.02,
+        "alt": "The straight-leg jeans page shows blue denim in size 30/30 selected at $68.",
+        "caption": "Shoppers can check stock for a specific color and size before adding a pair to their bag.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-07-checkout.png",
+        "label": "Checkout",
+        "zoomInset": 0.44,
+        "alt": "The demo checkout lists jeans and a shirt, with a total of $115.80 after the discount and delivery.",
+        "caption": "The shopper can review both items and try checkout without a real charge or shipment.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-08-dashboard.png",
+        "label": "Dashboard",
+        "zoomInset": 0.19,
+        "alt": "The owner dashboard shows 28 days of sample sales, orders, operating profit and refunds.",
+        "caption": "The store owner can compare demo sales and profit over time and see which orders need attention.",
+        "kind": "screenshot"
+      },
+      {
+        "src": "media/retailor-09-sales.png",
+        "label": "Net sales",
+        "zoomInset": 0.19,
+        "alt": "The net sales panel shows $157.80 for one day and lists the two demo orders behind it.",
+        "caption": "The owner can trace a day’s net sales back to individual orders, including the $115.80 checkout.",
+        "kind": "screenshot"
+      }
+    ],
+    "editorial": {
+      "status": "owner-supplied",
+      "roleAndCopyConfirmed": true,
+      "mediaNote": "Nine original screenshots from Mina. The FORME checkout, orders and sales figures are demo data."
+    }
+  }
+]

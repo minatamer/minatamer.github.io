@@ -1,0 +1,50 @@
+.repos{container-type:inline-size}
+.repos li{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(242px,28%) 138px;
+  align-items:center;gap:clamp(16px,3cqi,34px);padding:15px 0;
+  border-top:1px solid var(--edge);position:relative;isolation:isolate;
+}
+.repos li::before{
+  content:"";position:absolute;inset:3px -12px;z-index:-1;border-radius:14px;
+  background:var(--pane);opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.repos li:is(:hover,:focus-within)::before{opacity:.67}
+.repo-source{display:flex;align-items:center;gap:15px;width:fit-content;max-width:100%;min-width:0;min-height:46px}
+.repo-icon{width:40px;height:40px;border-radius:10px;flex:none;object-fit:contain}
+span.repo-icon{display:grid;place-items:center;border:1px solid var(--edge);background:var(--pane);color:var(--muted)}
+.repo-id{min-width:0;line-height:1.35}
+.repo-id strong{font-size:17px;font-weight:590;letter-spacing:-.024em;overflow-wrap:anywhere}
+.repo-id strong svg{margin-left:6px;vertical-align:-1px;color:var(--muted)}
+.repo-source:hover strong{color:var(--accent)}
+.repo-id>span{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+.repo-meta{display:grid;grid-template-columns:minmax(100px,1fr) 124px;gap:12px;color:var(--ink);font-size:14px}
+.repo-meta>span,.repo-meta time,.repo-preview{display:flex;align-items:center;gap:8px}
+.repo-meta i{width:9px;height:9px;background:var(--muted);box-shadow:inset 0 0 0 1px #0002;border-radius:50%;flex:none}
+.repo-meta time{grid-column:2;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;gap:6px}
+.push-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.repo-preview{justify-self:end;padding:0 13px 0 16px;min-height:44px;gap:6px;color:var(--fg);font-size:14px;font-weight:530;white-space:nowrap}
+.repo-preview svg{color:var(--accent)}
+.repo-preview:hover svg{transform:translateX(2px)}
+@container (max-width:760px){
+  .repos li{grid-template-columns:minmax(0,1fr) 135px;gap:0 10px;padding:13px 0}
+  .repo-meta{grid-column:1;grid-row:2;display:flex;align-items:center;flex-wrap:wrap;gap:2px 16px;margin:-5px 0 0 55px;font-size:13px}
+  .repo-id>span{display:none}
+  .repo-source{align-items:start;padding-top:3px}
+  .repo-preview{grid-column:2;grid-row:1/3;align-self:center}
+}
+@container (max-width:495px){
+  .repos li{grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding:12px 0}
+  .repo-id strong{font-size:16px}
+  .repo-source{gap:10px;align-items:center;padding:0;min-height:44px}
+  .repo-icon{width:32px;height:32px;border-radius:8px}
+  .repo-meta{margin:3px 0 0 42px;grid-column:1/-1;gap:4px 13px}
+  .repo-meta i{width:8px;height:8px}
+  .repo-preview{grid-row:1;font-size:12px;gap:2px;padding:0 9px 0 12px}
+  .repo-preview svg{width:13px}
+}
+@container (max-width:305px){
+  .repo-preview span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .repo-preview{padding:0;justify-content:center;width:44px}
+  .repo-preview svg{width:16px}
+  .repo-meta{margin-left:42px;gap:7px;font-size:12px}
+}

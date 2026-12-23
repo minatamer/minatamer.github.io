@@ -1,0 +1,87 @@
+/* One material for the site’s action hierarchy. The edge catches light
+   independently of the translucent body, so the lettering always stays crisp. */
+:root{
+  --lens-color:255 241 222;
+  --lens-body:rgb(118 107 95 / .135);
+  --lens-line:rgb(249 231 212 / .155);
+  --lens-specular:.42;
+  --lens-shadow:0 3px 8px #0002,0 1px 1px #0002;
+}
+[data-theme=light]{
+  --lens-color:255 255 255;
+  --lens-body:rgb(255 251 246 / .49);
+  --lens-line:rgb(89 68 45 / .18);
+  --lens-specular:.92;
+  --lens-shadow:0 4px 9px #4c321110,0 1px 2px #4029120d;
+}
+.liquid{
+  --light-x:27%;--light-y:0%;
+  --glint:.10;--lens-range:90px;
+  position:relative;isolation:isolate;border-radius:99px;
+  border:1px solid var(--lens-line);
+  background:
+    radial-gradient(ellipse 82% 77% at 10% -18%,rgb(var(--lens-color) / .125),transparent 86%),
+    radial-gradient(ellipse 67% 90% at 95% 135%,rgb(var(--lens-color) / .095),transparent 84%),
+    linear-gradient(155deg,rgb(var(--lens-color) / .034),transparent 48%),var(--lens-body);
+  box-shadow:inset 0 1px 1px #ffffff16,inset 0 -1px 2px #ffffff0b,inset 0 0 6px #ffffff07,var(--lens-shadow);
+  backdrop-filter:blur(13px) saturate(1.3);
+  -webkit-backdrop-filter:blur(13px) saturate(1.3);
+}
+.liquid::before,.liquid::after{
+  pointer-events:none;content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;
+}
+.liquid::before{
+  padding:1px;
+  background:linear-gradient(157deg,transparent 1%,rgb(var(--lens-color) / var(--lens-specular)) 16%,transparent 41% 66%,rgb(var(--lens-color) / .18) 85%,transparent 98%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+.liquid::after{
+  inset:0;opacity:0;
+  background:radial-gradient(ellipse var(--lens-range) 92% at var(--light-x) var(--light-y),rgb(var(--lens-color) / var(--glint)),transparent 100%);
+  box-shadow:inset 0 0 0 1px rgb(var(--lens-color) / .09);
+  transition:opacity .35s var(--ease);
+}
+.liquid:is(:focus-visible,:active)::after,.liquid.lit::after{opacity:1}
+.liquid:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.liquid.primary{
+  --lens-body:color-mix(in srgb,var(--primary) 95%,transparent);
+  --lens-specular:.72;--lens-line:rgb(255 248 239 / .28);
+  --glint:.3;color:var(--on-primary);
+  box-shadow:inset 0 -2px 4px #56381918,inset 0 2px 4px #ffffff36,var(--lens-shadow);
+}
+[data-theme=light] .liquid.primary{--glint:.08;--lens-line:#191612;--lens-specular:.25}
+.liquid.secondary{color:var(--fg)}
+.liquid:is(.inline-link,.copy-project,.back,.zoom){padding-inline:15px;justify-content:center}
+.liquid.inline-link{font-size:14px;font-weight:550}
+.liquid.next-product{border-radius:16px}
+.liquid:is(.quiet,.repo-preview){--lens-specular:.22;--lens-line:var(--hairline);--lens-body:var(--glass)}
+.liquid.quiet{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.liquid.quiet::before,.liquid.quiet::after{inset:2px -9px;opacity:0;transition:opacity .24s}
+.liquid.quiet:is(.lit,:focus-visible,:active)::before,.liquid.quiet:is(.lit,:focus-visible,:active)::after{opacity:1}
+@media(hover:hover){
+  :is(a,button).liquid:not(.quiet):hover{transform:translateY(-1.5px);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+}
+:is(a,button).liquid:not(.quiet):active{transform:translateY(0) scale(.966);transition-duration:.1s}
+.numbers.liquid{
+  --lens-range:260px;--glint:.072;border-radius:24px;
+  background:
+    radial-gradient(ellipse 47% 170% at 0 -58%,rgb(var(--lens-color) / .14),transparent 82%),
+    radial-gradient(ellipse 38% 150% at 102% 147%,rgb(var(--lens-color) / .105),transparent 82%),
+    linear-gradient(116deg,transparent 25%,rgb(var(--lens-color) / .025) 41%,transparent 53%),var(--lens-body);
+  box-shadow:inset 0 1px 1px #ffffff0c,inset 0 -2px 4px #ffffff09,0 10px 24px #0000000d;
+}
+.numbers.liquid>div{border-color:color-mix(in srgb,var(--muted) 21%,transparent)}
+.numbers.liquid dt{color:var(--ink)}
+.numbers.liquid::before{background:linear-gradient(162deg,transparent 1%,rgb(var(--lens-color) / var(--lens-specular)) 10%,transparent 30% 66%,rgb(var(--lens-color) / .18) 94%,transparent)}
+@media(max-width:680px){
+  .liquid.inline-link{padding-inline:11px;font-size:13px;gap:4px}
+  .liquid.copy-project{padding-inline:12px;font-size:13px;gap:5px}
+  .numbers.liquid{border-radius:19px}
+}
+@media(max-width:370px){
+  .liquid.inline-link{padding-inline:7px;font-size:12px;gap:2px}
+  .liquid.inline-link svg{width:14px}
+}
+@media(forced-colors:active){.liquid::before,.liquid::after{display:none}.liquid{border-color:ButtonText}}

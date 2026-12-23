@@ -1,0 +1,30 @@
+{
+  "name": "minatamer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/media.mjs",
+    "prebuild": "node scripts/media.mjs",
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "node scripts/serve.mjs",
+    "check": "tsc --noEmit && node .agents/skills/minatamer-portfolio-design/scripts/check-media.mjs",
+    "test": "node --test scripts/test-feeds.mjs",
+    "verify": "node --test scripts/test-portfolio.mjs",
+    "refresh:activity": "node scripts/github.mjs"
+  },
+  "dependencies": {
+    "geist": "^1.4.2",
+    "lucide-react": "^0.577.0",
+    "next": "^16.0.0",
+    "pdfjs-dist": "6.4.299",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3"
+  }
+}

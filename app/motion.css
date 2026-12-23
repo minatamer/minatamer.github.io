@@ -1,0 +1,107 @@
+/* The same small lift carries from the first screen to rows entering the viewport. */
+@keyframes settle{from{opacity:.28;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes portrait-in{from{opacity:.38;transform:scale(.91) translateY(7px)}to{opacity:1;transform:none}}
+@keyframes name-in{from{opacity:.18;transform:translateY(.28em);clip-path:inset(0 -1px 32%)}to{opacity:1;transform:none;clip-path:inset(-12%)}}
+.portrait{animation:portrait-in .58s var(--ease) backwards}
+#identity>span{display:inline-block;--entry:.045s;animation:name-in .53s var(--ease) var(--entry) backwards}
+#identity>span+span{--entry:.105s}
+
+/* One band of light crosses the two whole words. It stays outside the text
+   for the remaining 10.2 seconds. Only the four points of light change size. */
+@keyframes name-shine{
+  from{background-position:calc(-1.8em - var(--offset)) 0}
+  15%,100%{background-position:calc(5.1em - var(--offset)) 0}
+}
+@keyframes name-spark{
+  0%{opacity:0;transform:scale(.2) rotate(-16deg)}
+  1.7%{opacity:1;transform:scale(1)}
+  4.2%,100%{opacity:0;transform:scale(.2) rotate(16deg)}
+}
+@media screen and (forced-colors:none){
+  #identity{
+    --pass:12s;--start:4s;
+    --tint:#e9bb87;--gleam:#fffdf5;--spark:#ffddaa;
+  }
+  [data-theme=light] #identity{--tint:#67452a;--gleam:#aa7138;--spark:#b37134}
+  @supports (background-clip:text) or (-webkit-background-clip:text){
+    #identity>span{
+      --offset:0em;
+      background:linear-gradient(108deg,transparent 14%,var(--tint) 41%,var(--gleam) 50%,var(--tint) 59%,transparent 86%)
+        -1.8em 0 / 1.8em 100% no-repeat var(--fg);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      animation:name-in .53s var(--ease) var(--entry) backwards,
+                name-shine var(--pass) linear var(--start) infinite;
+    }
+    /* Width of Mina plus its word space in Geist. */
+    #identity>span+span{--offset:2.27em}
+    #identity>span::selection{color:var(--on-primary);background:var(--primary)}
+  }
+  #identity>span{position:relative}
+  #identity>span::before,#identity>span::after{
+    content:"";position:absolute;pointer-events:none;opacity:0;
+    width:var(--size);aspect-ratio:1;translate:-50% -50%;
+    background:radial-gradient(circle,#fffdf6 5%,var(--spark) 32%);
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0C22 17 23 18 40 20C23 22 22 23 20 40C18 23 17 22 0 20C17 18 18 17 20 0Z'/%3E%3C/svg%3E") center/82% 100% no-repeat,
+         radial-gradient(circle,#0007,transparent 62%);
+    animation:name-spark var(--pass) ease-in-out calc(var(--start) + var(--delay)) infinite;
+  }
+  /* Stagger the glints at the edges of M, n, T and r as the band reaches them. */
+  #identity>span:first-child::before{left:4%;top:calc(50% - .36em);--size:.3em;--delay:.02s}
+  #identity>span:first-child::after{left:73%;top:calc(50% + .33em);--size:.22em;--delay:.46s}
+  #identity>span:last-child::before{left:21%;top:calc(50% - .36em);--size:.32em;--delay:.74s}
+  #identity>span:last-child::after{left:99%;top:calc(50% - .2em);--size:.26em;--delay:1.29s}
+}
+.identity .role,.identity .location,.profile-block .social,.intro-copy>p,.about-reader,.focus-row{
+  animation:settle .48s var(--ease) backwards
+}
+.identity .role{animation-delay:.10s}
+.identity .location{animation-delay:.12s}
+.profile-block .social{animation-delay:.14s}
+.intro-copy>p{animation-delay:.17s}
+.about-reader{animation-delay:.20s}
+.focus-row{animation-delay:.24s}
+/* No hidden initial render, no per-row delays and no layout changes on scroll. */
+@media screen {
+  [data-reveal=ready]:not(:focus-within){opacity:.58;translate:0 7px}
+  /* Translating the last block would extend the scrollable document. */
+  .end-layout[data-reveal=ready]:not(:focus-within){translate:none}
+  [data-reveal=shown]{
+    transition:opacity .32s var(--ease),translate .36s var(--ease),background-color .18s;
+  }
+  .repos li[data-reveal=ready]:not(:focus-within){opacity:.68;translate:0 4px}
+  .timeline li[data-reveal=ready]:not(:focus-within)::before{transform:scaleY(0)}
+  .timeline li[data-reveal=shown]::before{transition:transform .46s var(--ease)}
+}
+#client-title{display:flex;align-items:center;gap:12px}
+#client-title svg{width:1.26em;height:1.08em;color:var(--fg)}
+.intro-copy{container-type:inline-size}
+.bio-panel{--pad:clamp(19px,3vw,36px);width:min(650px,100vw - 24px);max-width:none;max-height:90dvh;background:var(--bg);overscroll-behavior:contain}
+.bio-panel[open]{animation:open-case .32s var(--ease)}
+.bio-panel.leaving::backdrop{animation:fade .18s ease-out reverse forwards}
+.bio-panel .dialog-bar{justify-content:flex-start;gap:13px;padding-block:12px}
+.bio-panel .dialog-bar img{display:block;border-radius:50%}
+.bio-panel .dialog-bar h2{font-size:21px}
+.bio-panel .dialog-bar .icon{margin-left:auto}
+.bio-topic{padding:22px var(--pad) 28px}
+.bio-topic p,.bio-topic li{font-size:16px;line-height:1.63;color:var(--ink);text-wrap:pretty}
+.bio-topic>p+p{margin-top:20px;font-weight:560;color:var(--fg)}
+.bio-topic li{padding-left:17px;position:relative;margin-top:8px}
+.bio-topic li::before{content:"";position:absolute;top:.7em;left:2px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.team-letter p+p,.ai-note p+p{margin-top:16px}
+.team-letter p:first-child{font-size:1.09em;font-weight:520;line-height:1.5;color:var(--fg);letter-spacing:-.02em}
+.team-letter .signoff{font-weight:590;color:var(--accent)}
+
+@media(max-width:480px){
+ .bio-panel .dialog-bar{gap:10px}
+ .bio-panel .dialog-bar h2{font-size:18px}
+ .bio-panel .dialog-bar img{width:34px;height:34px}
+ .bio-topic p,.bio-topic li{font-size:15px}
+ #client-title{gap:7px;font-size:20px}
+}
+@media(max-width:370px){
+ .bio-panel .dialog-bar img{display:none}
+ #client-title{font-size:18px;gap:5px}
+ .upwork .section-row{gap:6px;flex-wrap:wrap}
+ .upwork>.section-row .inline-link{gap:3px;font-size:12px}
+ .upwork .inline-link svg{width:14px}
+}

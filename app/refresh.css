@@ -1,0 +1,159 @@
+/* White, black and the warm beige of Mina’s portrait. Leave the media in its original colors. */
+:root {
+  --bg:#101114;--pane:#1c1b1a;--raised:#272523;--active:#403933;
+  --fg:#faf9f7;--ink:#dedbd7;--muted:#b6b0a9;--edge:#353330;--hairline:#f6ebe021;
+  --accent:#dfcbb7;--badge:#37302b;--badge-text:#ead9c8;
+  --primary:#e5d5c5;--on-primary:#191715;--wash:#0e0e0e;
+  --calendar-1:#62554b;--calendar-2:#917d6a;--calendar-3:#c2ab93;--calendar-4:#f0decb;
+  --shine:#fff6ec30;--glass:rgb(40 38 36 / .52);--reflection:#fffaf30b;
+  --rim:inset 0 1px 0 var(--shine),inset 0 -1px 0 #00000010,0 3px 10px #0000000c;
+}
+:root[data-theme=light] {
+  --bg:#f4efe6;--pane:#fbf9f5;--raised:#e5ddd2;--active:#ded2c1;
+  --fg:#1b1916;--ink:#393630;--muted:#625c54;--edge:#cec5b9;--hairline:#46342535;
+  --accent:#63472f;--badge:#e2d5c3;--badge-text:#523a29;
+  --primary:#1c1b1a;--on-primary:#fff;--wash:#e3dacf;
+  --calendar-1:#c2a989;--calendar-2:#947654;--calendar-3:#63492f;--calendar-4:#33261b;
+  --shine:#ffffffef;--glass:rgb(255 252 247 / .68);--reflection:#ffffff6e;
+}
+[data-theme=light] .level.l0{background:#e9e2d8}
+[data-theme=light] :is(.activity,.search-box,.language,.switch){box-shadow:0 2px 4px #382a1b08,inset 0 1px #ffffff80}
+html{scroll-padding-top:106px}
+/* Translucency belongs to the controls that scroll over content. */
+.site-header,.dialog-bar{border-color:color-mix(in srgb,var(--edge) 82%,transparent)}
+.site-header::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  --glass-density:64%;transition:background-color .25s;
+}
+.site-header::before,.dialog-bar{
+  background:color-mix(in srgb,var(--bg) var(--glass-density,78%),transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(.7);
+  backdrop-filter:blur(22px) saturate(.7);
+}
+.switch,.dialog-bar .icon{
+  background:linear-gradient(165deg,var(--reflection),transparent 58%),var(--glass);
+  border:1px solid var(--hairline);
+  box-shadow:var(--rim);
+}
+.home{color:var(--fg)}
+.signature{position:relative;display:flex;align-items:center;justify-content:center;width:66px;margin-left:-9px;height:43px}
+.signature svg{position:absolute}
+.signature .mark{width:46px;animation:signature 18s cubic-bezier(.35,0,.2,1) infinite,monogram 72s ease-in-out 18s infinite}
+.signature-name{
+  position:absolute;left:10px;display:flex;gap:.21em;white-space:nowrap;
+  font-size:23px;line-height:1.1;font-weight:650;letter-spacing:-.055em;
+  opacity:0;pointer-events:none;animation:nameplate 72s ease-in-out 18s infinite;
+}
+.signature-name>span{display:flex}
+.signature-name>span>span{overflow:hidden;max-width:0;animation:spell-name 72s var(--ease) 18s infinite}
+@keyframes monogram{
+  0%,1.9%,5.9%,100%{opacity:1}
+  2.33%,5.48%{opacity:0}
+}
+@keyframes nameplate{
+  0%,1.9%,5.9%,100%{opacity:0;transform:translateY(2px) scale(.94)}
+  2.33%,5.48%{opacity:1;transform:none}
+}
+@keyframes spell-name{
+  0%,2.22%,5.52%,100%{max-width:0;opacity:0}
+  2.98%,4.96%{max-width:2.6em;opacity:1}
+}
+@media(max-width:425px){
+  .signature-name{flex-direction:column;align-items:flex-start;gap:0;left:8px;font-size:16px;line-height:1.02;letter-spacing:-.04em}
+}
+.code-hint{width:100%;color:var(--accent);--slot:0s}
+.code-hint.braces{--slot:36s}
+.code-hint.prompt{--slot:54s}
+.code-hint path{opacity:0;stroke-dasharray:42;stroke-dashoffset:42;animation:write-sign 72s ease-in-out var(--slot) infinite}
+.code-hint .slash{animation-delay:calc(var(--slot) + .13s)}
+.code-hint .bracket-right{animation-delay:calc(var(--slot) + .225s)}
+@keyframes signature{
+  0%,7%,21%,100%{transform:none}
+  9.6%,18.7%{transform:translateX(-3.5px) scale(.61)}
+}
+@keyframes write-sign{
+  0%,2.04%,5%,100%{opacity:0;stroke-dashoffset:42}
+  2.51%,4.25%{opacity:1;stroke-dashoffset:0}
+}
+@media(max-width:1120px){
+  .header-actions{gap:6px}
+}
+.profile-block .social{margin:12px 0 -8px;gap:clamp(24px,2vw,28px)}
+.profile-block .social a{font-size:14px}
+.social a:hover,.end-email:hover{color:var(--accent)}
+ .copy-project,.sync-saved{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:14px;font-weight:560;color:var(--accent)}
+.count-heading{display:inline-flex;align-items:center;gap:11px}
+.count{min-width:27px;height:25px;display:inline-grid;place-items:center;background:var(--pane);border:1px solid var(--edge);color:var(--ink);font-weight:540;font-size:14px;line-height:1;letter-spacing:-.02em;border-radius:8px;padding:0 7px;font-variant-numeric:tabular-nums}
+.switch::before{box-shadow:var(--rim)}
+.switch button[aria-pressed=true]{color:var(--accent)}
+.cover{box-shadow:0 5px 16px #24190f12}
+.activity{position:relative}
+.activity .sync-slot{position:absolute;top:0;left:24px;right:24px;display:flex;gap:12px;justify-content:flex-end;transform:translateY(-50%);pointer-events:none}
+.sync-slot:empty{display:none}
+.sync-saved{color:var(--ink);pointer-events:auto;background:var(--pane);border-radius:15px;padding:3px 9px;min-height:26px;border:1px solid var(--edge);font-size:12px;gap:5px}
+.sync-saved:hover{color:var(--accent)}
+.sync-progress{display:block;width:58px;overflow:hidden;height:2px;background:var(--edge);border-radius:4px}
+.sync-progress::before{content:"";display:block;width:58%;height:100%;background:var(--accent);animation:loading 1s ease-in-out infinite alternate}
+.result-count{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:28px}
+.github{margin-top:clamp(36px,4.8vw,62px);padding-top:36px;border-top:1px solid var(--edge)}
+.github>.section-row{margin-bottom:23px}
+#github-title{display:flex;align-items:center;gap:11px}
+#github-title svg{width:1.05em;height:1.05em;stroke-width:1.9}
+.github>.section-row a,.upwork>.section-row a{font-size:15px}
+.archive{margin-top:34px}
+.archive .count-heading{margin-bottom:17px}
+.archive .count{height:22px;min-width:24px;font-size:13px;border-radius:7px}
+.reveal-repos{margin:18px auto 0}
+.reveal-repos[aria-expanded=true] svg{transform:rotate(180deg)}
+.site-end{background:var(--wash);border-top:1px solid var(--edge)}
+.end-layout{display:grid;align-items:center;grid-template-columns:1fr auto;column-gap:34px;row-gap:21px;padding-block:38px 29px}
+.end-identity,.end-email{display:flex;align-items:center;gap:17px}
+.end-identity .mark{width:39px}
+.end-identity div{display:grid;line-height:1.55}
+.end-identity strong{font-size:17px;font-weight:590;letter-spacing:-.03em}
+.end-identity span,.end-layout small{font-size:14px;color:var(--muted)}
+.end-email{justify-self:end;font-size:17px;font-weight:500;letter-spacing:-.02em;gap:8px;min-height:44px}
+.end-email svg{color:var(--accent)}
+.end-email:hover svg{transform:translate(2px,-2px)}
+.end-links{grid-column:2;grid-row:2;justify-self:end}
+.end-layout small{grid-column:1;grid-row:2}
+.end-links .social{margin:0;color:var(--ink)}
+@media(max-width:830px){
+ .profile-block .social svg{width:15px}
+ .end-layout{column-gap:16px}
+ .end-email{font-size:15px}
+}
+@media(max-width:680px){
+ html{scroll-padding-top:76px}
+ .signature{width:56px}
+ .signature .mark{width:39px}
+ .bar{gap:4px}
+ .profile-block .social{gap:clamp(14px,5vw,24px)}
+ .profile-block .social a{font-size:13px;gap:5px}
+ .profile-block .social svg{width:15px}
+ .intro-copy>p{font-size:16px;line-height:1.55}
+
+ .count-heading{gap:8px}
+ .count{min-width:23px;height:22px;padding:0 6px;font-size:13px;border-radius:7px}
+ .github{padding-top:22px}
+ .github>.section-row{margin-bottom:16px}
+ .github>.section-row a,.upwork>.section-row a{font-size:14px}
+ .archive{margin-top:28px}
+ .archive .count-heading{margin-bottom:14px}
+ .result-count{font-size:13px;flex-wrap:wrap}
+ .end-layout{grid-template-columns:1fr;gap:13px 8px;padding:28px 0}
+ .end-identity{gap:11px}
+ .end-identity span{font-size:13px}
+ .end-identity .mark{width:33px}
+ .end-email{justify-self:start;grid-column:1/-1;grid-row:2;font-size:16px;min-height:34px}
+ .end-links{grid-column:1/-1;grid-row:3;justify-self:start}
+ .end-layout small{grid-column:1/-1;grid-row:4;font-size:13px;border-top:1px solid var(--edge);padding-top:18px}
+}
+@media(max-width:375px){
+ .profile-block .social a{font-size:12px;gap:4px}
+ .profile-block .social svg{width:13px}
+ .role{font-size:14px}
+ .count-heading{gap:7px}
+ .collection .section-row{gap:6px}
+ .activity .sync-slot{left:5px;right:5px;gap:4px}
+}
