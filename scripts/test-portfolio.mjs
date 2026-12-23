@@ -16,6 +16,7 @@ import {newMatch,advance,winnerOf} from '../lib/nile.ts'
 import {stacks} from '../content/order.ts'
 import {newSprint,updateSprint,sprintScore,duration} from '../lib/typing.ts'
 const projects=JSON.parse(text('content/projects.json'))
+const siteUrl='https://minatamer.github.io'
 const slugs=['choreograph','retrosum','bagged','roomedy','screenpilot','clipbuilder','retailor']
 const exported=slug=>text('out/work/'+slug+'/index.html').replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!--.*?-->/g,'')
 const contains=(html,t)=>assert.ok(html.includes(t),'Missing '+t)
@@ -28,11 +29,12 @@ test('Light first paint, manual theme, home and contact',()=>{
   assert.doesNotMatch(page,/<html[^>]*data-mode="dark"/)
   assert.match(text('app/type.css'),/\.theme :is\(\.star,\.orb,\.rays\)/)
   assert.match(text('app/workstation.css'),/data-mode=dark\]\{--paper:#2c2b2b/)
-  assert.match(page,/rel="canonical" href="https:\/\/minatamer.com\/?"/)
+  contains(page,'rel="canonical" href="'+siteUrl+'/"')
   const footer=between('<footer','</footer>')
   assert.match(footer,/mailto:.*GitHub.*LinkedIn.*Upwork.*airmail animate.*print p8/s)
   assert.doesNotMatch(footer,/Back to top|href="#top"/)
-  assert.equal(text('out/sitemap.xml').match(/<loc>/g)?.length,8)
+  const locations=Array.from(text('out/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1])
+  assert.deepEqual(locations,[siteUrl+'/',...slugs.map(slug=>siteUrl+'/work/'+slug+'/')])
 })
 test('About and Projects stand alone and the section shortcuts follow reading order',()=>{
   const sections=[...page.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1])
@@ -96,7 +98,7 @@ test('Role, links, skills, deliverables and gallery survive every route',()=>{
   for(const [i,item] of projects.entries()){
     const root='out/work/'+item.slug+'/'
     const payload=text(root+'index.txt'),html=exported(item.slug)
-    contains(html,'href="https://minatamer.com/work/'+item.slug+'/"')
+    contains(html,'rel="canonical" href="'+siteUrl+'/work/'+item.slug+'/"')
     contains(html,'href="'+item.website+'"')
     assert.doesNotMatch(html,/github\.com\/minatamer\//)
     assert.ok(item.gallery.length && item.skills.length && item.deliverables.length)

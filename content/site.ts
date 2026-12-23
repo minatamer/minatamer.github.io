@@ -3,7 +3,7 @@ export const profile = {
   github: 'https://github.com/minatamer',
   linkedin: 'https://www.linkedin.com/in/mina-tamer-771156265/',
   upwork: 'https://www.upwork.com/freelancers/~01f6e3a0daabedf2c5',
-  origin: 'https://minatamer.com',
+  origin: 'https://minatamer.github.io',
 }
 export const facts = [
   {amount:100, label:'Job Success', suffix:'%', icon:'cup'},

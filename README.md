@@ -4,7 +4,7 @@ I build web and mobile apps in Cairo, Egypt. This portfolio walks through seven 
 
 The computer on the homepage has a view of the Nile. Try the orange key.
 
-[Email me](mailto:minatamer11@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mina-tamer-771156265/) · [View CV (PDF)](public/Mina-Tamer-CV.pdf)
+[Live portfolio](https://minatamer.github.io/) · [Email me](mailto:minatamer11@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mina-tamer-771156265/) · [View CV (PDF)](public/Mina-Tamer-CV.pdf)
 
 ## Projects
 
@@ -49,6 +49,8 @@ npm run verify
 The build writes the static site to `out/`. The checks cover TypeScript, project images, GitHub data, exported pages and game logic.
 
 To preview the export, stop the development server and run `npm start`. Rebuild after source changes.
+
+On each push to `main`, the [Pages workflow](.github/workflows/pages.yml) runs the build and checks, then publishes `out/` to GitHub Pages.
 
 ## Update the site
 
